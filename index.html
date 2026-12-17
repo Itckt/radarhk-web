@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar HK · 香港大專生機會雷達</title>
+  <meta name="description" content="為香港大專生而設，一站探索比賽、實習、獎學金同創業機會，每篇附官方來源，一鍵加入手機日曆。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231D4ED8'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23fff' stroke-width='3' opacity='0.9'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fff' stroke-width='2.5' opacity='0.75'/%3E%3Cline x1='32' y1='32' x2='48' y2='16' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#explore" class="brand" id="brandHome">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <circle cx="32" cy="32" r="32" fill="#1D4ED8"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.9"/>
+            <circle cx="32" cy="32" r="13" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.75"/>
+            <line x1="32" y1="32" x2="48" y2="16" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-name">Radar <span class="brand-accent">HK</span></span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="主導覽">
+        <button class="nav-tab active" data-view="explore">探索機會</button>
+        <button class="nav-tab" data-view="saved">我的收藏 <span class="badge" id="savedCount">0</span></button>
+        <button class="nav-tab" data-view="calendar">截止月曆</button>
+      </nav>
+
+      <button class="btn-outline" id="openPrefsBtn" type="button">配對設定</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="hero-content">
+        <span class="hero-pill">📡 香港大專生專屬 · 每篇附官方來源</span>
+        <h1>搵到你嘅<span class="text-blue">下一個機會</span></h1>
+        <p class="hero-sub">為香港大專生而設，一站探索比賽、實習、獎學金同創業資助。</p>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜尋關鍵字、機構、獎金或技能（例如 AI、獎學金、HKSTP）..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="hero-skyline" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+          <path d="M0,120 L0,88 L28,88 L28,60 L44,60 L44,88 L72,88 L72,46 L86,46 L86,34 L94,34 L94,46 L108,46 L108,88 L146,88 L146,66 L172,66 L172,88 L210,88 L210,50 L236,50 L236,22 L248,10 L260,22 L260,50 L278,50 L278,88 L322,88 L322,58 L354,58 L354,88 L398,88 L398,38 L428,38 L428,88 L470,88 L470,64 L496,64 L496,88 L540,88 L540,42 L554,28 L568,42 L568,88 L616,88 L616,54 L646,54 L646,88 L688,88 L688,24 L710,14 L732,24 L732,88 L768,88 L768,68 L800,68 L800,120 Z" fill="rgba(29, 78, 216, 0.12)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Filters (shown on Explore & Saved views) -->
+    <section class="toolbar" id="toolbarSection">
+      <div class="category-pills" role="tablist" aria-label="機會分類">
+        <button class="pill active" data-category="全部">全部</button>
+        <button class="pill" data-category="比賽">🏆 比賽</button>
+        <button class="pill" data-category="實習">💼 實習</button>
+        <button class="pill" data-category="獎學金">🎓 獎學金</button>
+        <button class="pill" data-category="創業">🚀 創業</button>
+      </div>
+
+      <div class="toolbar-right">
+        <span class="result-count" id="resultCount">載入中...</span>
+        <select id="sortSelect" aria-label="排序方式">
+          <option value="recommended">推薦排序</option>
+          <option value="soonest">最快截止</option>
+          <option value="latest">最遲截止</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Active Preference Chip -->
+    <div class="pref-banner hidden" id="prefBanner"></div>
+
+    <!-- Explore / Saved Grid -->
+    <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
+
+    <!-- Calendar Timeline View -->
+    <section class="calendar-view hidden" id="calendarView"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Radar HK</strong> · 由香港大專生整理，每篇附官方來源。<br />
+        <span class="muted">資料最後更新：<span id="lastUpdated">-</span> · 所有截止日期以主辦機構官方公告為準</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.threads.com/@radarhk.app" target="_blank" rel="noopener noreferrer">Threads @radarhk.app</a>
+        <a href="https://www.instagram.com/radarhk.app/" target="_blank" rel="noopener noreferrer">Instagram @radarhk.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Opportunity Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDetailModal" aria-label="關閉">✕</button>
+      <div class="modal-badges" id="modalBadges"></div>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-org" id="modalOrg"></p>
+      <p class="modal-summary" id="modalSummary"></p>
+      <dl class="modal-meta">
+        <div>
+          <dt>申請對象</dt>
+          <dd id="modalEligibility"></dd>
+        </div>
+        <div>
+          <dt>資助／獎勵</dt>
+          <dd id="modalBenefit"></dd>
+        </div>
+        <div>
+          <dt>截止日期</dt>
+          <dd id="modalDeadline"></dd>
+        </div>
+      </dl>
+      <div class="modal-actions">
+        <a class="btn-primary" id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer">前往官方來源報名 ↗</a>
+        <button class="btn-secondary" id="modalIcsBtn" type="button">📅 加入手機日曆 (.ics)</button>
+        <button class="btn-outline" id="modalSaveBtn" type="button">收藏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preferences Modal -->
+  <div class="modal-backdrop hidden" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closePrefsModal" aria-label="關閉">✕</button>
+      <h2 id="prefsTitle">個人化配對設定</h2>
+      <p class="muted">設定只會儲存在你的瀏覽器，用於「推薦排序」優先顯示啱你嘅機會。</p>
+
+      <div class="pref-group">
+        <label class="pref-label">你目前嘅年級</label>
+        <div class="chip-select" id="yearOptions">
+          <button type="button" class="chip" data-year="">不限</button>
+          <button type="button" class="chip" data-year="Year 1">Year 1</button>
+          <button type="button" class="chip" data-year="Year 2">Year 2</button>
+          <button type="button" class="chip" data-year="Year 3">Year 3</button>
+          <button type="button" class="chip" data-year="Year 4+">Year 4+</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <label class="pref-label">感興趣嘅方向（可多選）</label>
+        <div class="chip-select" id="tagOptions">
+          <button type="button" class="chip" data-tag="AI">AI</button>
+          <button type="button" class="chip" data-tag="科技">科技</button>
+          <button type="button" class="chip" data-tag="創業">創業</button>
+          <button type="button" class="chip" data-tag="ESG">ESG</button>
+          <button type="button" class="chip" data-tag="商業">商業</button>
+          <button type="button" class="chip" data-tag="海外交流">海外交流</button>
+          <button type="button" class="chip" data-tag="社會服務">社會服務</button>
+          <button type="button" class="chip" data-tag="工程">工程</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="savePrefsBtn" type="button">儲存設定</button>
+        <button class="btn-outline" id="clearPrefsBtn" type="button">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

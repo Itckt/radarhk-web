@@ -1,0 +1,412 @@
+const STORAGE_SAVED = "radarhk_saved_ids_v1";
+const STORAGE_PREFS = "radarhk_prefs_v1";
+
+let allOpportunities = [];
+let currentView = "explore";
+let currentCategory = "全部";
+let currentSort = "recommended";
+let currentQuery = "";
+let activeOpportunity = null;
+
+let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]"));
+let prefs = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{"year":"","tags":[]}');
+
+const cardsGrid = document.getElementById("cardsGrid");
+const calendarView = document.getElementById("calendarView");
+const toolbarSection = document.getElementById("toolbarSection");
+const heroSection = document.getElementById("heroSection");
+const resultCount = document.getElementById("resultCount");
+const savedCountEl = document.getElementById("savedCount");
+const lastUpdatedEl = document.getElementById("lastUpdated");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const prefBanner = document.getElementById("prefBanner");
+
+function saveState() {
+  localStorage.setItem(STORAGE_SAVED, JSON.stringify([...savedIds]));
+  savedCountEl.textContent = savedIds.size;
+}
+
+function daysUntil(dateStr) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const target = new Date(y, m - 1, d);
+  return Math.round((target - today) / (1000 * 60 * 60 * 24));
+}
+
+function formatDateHK(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return `${y}年${m}月${d}日`;
+}
+
+function getDaysBadge(days) {
+  if (days < 0) return { text: "已截止", cls: "expired" };
+  if (days === 0) return { text: "今日截止", cls: "urgent" };
+  if (days <= 14) return { text: `仲有 ${days} 日`, cls: "urgent" };
+  return { text: `仲有 ${days} 日`, cls: "" };
+}
+
+function scoreOpportunity(item) {
+  let score = 0;
+  const days = daysUntil(item.deadline);
+  if (days < 0) score -= 100;
+  else if (days <= 30) score += 20;
+  if (prefs.year && item.years && item.years.includes(prefs.year)) score += 30;
+  if (prefs.tags && prefs.tags.length > 0 && item.tags) {
+    for (const t of prefs.tags) {
+      if (item.tags.includes(t)) score += 15;
+    }
+  }
+  return score;
+}
+
+function getFilteredOpportunities() {
+  let list = [...allOpportunities];
+  if (currentView === "saved") {
+    list = list.filter((item) => savedIds.has(item.id));
+  }
+  if (currentCategory !== "全部") {
+    list = list.filter((item) => item.category === currentCategory);
+  }
+  if (currentQuery.trim()) {
+    const q = currentQuery.trim().toLowerCase();
+    list = list.filter((item) =>
+      [item.title, item.organizer, item.summary, item.category, item.benefit, ...(item.tags || [])]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }
+
+  if (currentSort === "soonest") {
+    list.sort((a, b) => a.deadline.localeCompare(b.deadline));
+  } else if (currentSort === "latest") {
+    list.sort((a, b) => b.deadline.localeCompare(a.deadline));
+  } else {
+    list.sort((a, b) => scoreOpportunity(b) - scoreOpportunity(a) || a.deadline.localeCompare(b.deadline));
+  }
+  return list;
+}
+
+function renderPrefBanner() {
+  if (!prefs.year && (!prefs.tags || prefs.tags.length === 0)) {
+    prefBanner.classList.add("hidden");
+    return;
+  }
+  const parts = [];
+  if (prefs.year) parts.push(`年級：${prefs.year}`);
+  if (prefs.tags.length) parts.push(`方向：${prefs.tags.join("、")}`);
+  prefBanner.innerHTML = `
+    <span>🎯 已啟用個人化推薦（${parts.join(" · ")}）</span>
+    <button class="btn-outline" type="button" id="editPrefsInline">修改</button>
+  `;
+  prefBanner.classList.remove("hidden");
+  document.getElementById("editPrefsInline").addEventListener("click", openPrefsModal);
+}
+
+function renderCards() {
+  const list = getFilteredOpportunities();
+  resultCount.textContent = `${list.length} 個機會`;
+
+  if (list.length === 0) {
+    cardsGrid.innerHTML = `<div class="empty-state">${
+      currentView === "saved"
+        ? "你暫時未收藏任何機會，去「探索機會」撳書籤記低心水項目啦！"
+        : "搵唔到符合條件嘅機會，試下轉其他關鍵字或分類。"
+    }</div>`;
+    return;
+  }
+
+  cardsGrid.innerHTML = list
+    .map((item) => {
+      const days = daysUntil(item.deadline);
+      const badge = getDaysBadge(days);
+      const isSaved = savedIds.has(item.id);
+      return `
+        <article class="card" data-id="${item.id}">
+          <div class="card-top">
+            <div>
+              <span class="cat-badge cat-${item.category}">${item.category}</span>
+              <p class="card-org">${item.organizer}</p>
+            </div>
+            <button class="save-icon-btn ${isSaved ? "saved" : ""}" data-save-id="${item.id}" title="${isSaved ? "取消收藏" : "收藏"}" aria-label="收藏">
+              ${isSaved ? "🔖" : "☆"}
+            </button>
+          </div>
+          <h3 class="card-title">${item.title}</h3>
+          <p class="card-summary">${item.summary}</p>
+          <div class="tag-row">
+            ${(item.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          <div class="card-footer">
+            <span class="deadline-date">📅 ${formatDateHK(item.deadline)}截止</span>
+            <span class="days-pill ${badge.cls}">${badge.text}</span>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderCalendar() {
+  const sorted = [...allOpportunities].sort((a, b) => a.deadline.localeCompare(b.deadline));
+  const groups = new Map();
+  for (const item of sorted) {
+    const [y, m] = item.deadline.split("-");
+    const key = `${y} 年 ${Number(m)} 月`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+
+  calendarView.innerHTML = [...groups.entries()]
+    .map(([month, items]) => `
+      <div class="calendar-group">
+        <h2 class="calendar-month">📅 ${month}</h2>
+        <div class="calendar-list">
+          ${items
+            .map((item) => {
+              const d = Number(item.deadline.split("-")[2]);
+              const badge = getDaysBadge(daysUntil(item.deadline));
+              return `
+                <div class="calendar-item">
+                  <div class="calendar-item-left">
+                    <div class="cal-date-box">${d} 日</div>
+                    <div>
+                      <span class="cat-badge cat-${item.category}">${item.category}</span>
+                      <strong> ${item.title}</strong>
+                      <div class="muted">${item.organizer} · ${item.deadlineNote || ""}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <span class="days-pill ${badge.cls}">${badge.text}</span>
+                    <button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>
+                    <button class="btn-outline" data-open-id="${item.id}" type="button">詳情</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `)
+    .join("");
+}
+
+function render() {
+  saveState();
+  renderPrefBanner();
+  if (currentView === "calendar") {
+    heroSection.classList.add("hidden");
+    toolbarSection.classList.add("hidden");
+    cardsGrid.classList.add("hidden");
+    calendarView.classList.remove("hidden");
+    renderCalendar();
+  } else {
+    heroSection.classList.remove("hidden");
+    toolbarSection.classList.remove("hidden");
+    cardsGrid.classList.remove("hidden");
+    calendarView.classList.add("hidden");
+    renderCards();
+  }
+}
+
+function downloadICS(item) {
+  const ymd = item.deadline.replace(/-/g, "");
+  const dtEnd = ymd;
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Radar HK//Opportunities//ZH",
+    "BEGIN:VEVENT",
+    `UID:${item.id}@radarhk.app`,
+    `DTSTART;VALUE=DATE:${ymd}`,
+    `DTEND;VALUE=DATE:${dtEnd}`,
+    `SUMMARY:[截止] ${item.title}`,
+    `DESCRIPTION:${item.organizer} - ${item.summary}\\n官方來源：${item.url}\\n整理自 Radar HK (https://radarhk.app)`,
+    `URL:${item.url}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${item.id}.ics`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(link.href);
+}
+
+// Detail modal
+const detailModal = document.getElementById("detailModal");
+function openDetailModal(item) {
+  activeOpportunity = item;
+  const badge = getDaysBadge(daysUntil(item.deadline));
+  document.getElementById("modalBadges").innerHTML = `
+    <span class="cat-badge cat-${item.category}">${item.category}</span>
+    <span class="days-pill ${badge.cls}">${badge.text}</span>
+  `;
+  document.getElementById("modalTitle").textContent = item.title;
+  document.getElementById("modalOrg").textContent = item.organizer;
+  document.getElementById("modalSummary").textContent = item.summary;
+  document.getElementById("modalEligibility").textContent = item.eligibility || "香港大專生";
+  document.getElementById("modalBenefit").textContent = item.benefit || "詳見官方頁面";
+  document.getElementById("modalDeadline").textContent = `${formatDateHK(item.deadline)}${item.deadlineNote ? `（${item.deadlineNote}）` : ""}`;
+  document.getElementById("modalSourceLink").href = item.url;
+  document.getElementById("modalSaveBtn").textContent = savedIds.has(item.id) ? "已收藏 🔖" : "收藏";
+  detailModal.classList.remove("hidden");
+}
+
+function closeDetailModal() {
+  detailModal.classList.add("hidden");
+}
+
+// Prefs modal
+const prefsModal = document.getElementById("prefsModal");
+let draftPrefs = { year: "", tags: [] };
+
+function syncPrefsUI() {
+  document.querySelectorAll("#yearOptions .chip").forEach((btn) => {
+    btn.classList.toggle("selected", btn.dataset.year === draftPrefs.year);
+  });
+  document.querySelectorAll("#tagOptions .chip").forEach((btn) => {
+    btn.classList.toggle("selected", draftPrefs.tags.includes(btn.dataset.tag));
+  });
+}
+
+function openPrefsModal() {
+  draftPrefs = { year: prefs.year || "", tags: [...(prefs.tags || [])] };
+  syncPrefsUI();
+  prefsModal.classList.remove("hidden");
+}
+
+function closePrefsModal() {
+  prefsModal.classList.add("hidden");
+}
+
+// Events
+document.querySelectorAll(".nav-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentView = tab.dataset.view;
+    render();
+  });
+});
+
+document.getElementById("brandHome").addEventListener("click", (e) => {
+  e.preventDefault();
+  document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.view === "explore"));
+  currentView = "explore";
+  render();
+});
+
+document.querySelectorAll(".pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    currentCategory = pill.dataset.category;
+    render();
+  });
+});
+
+searchInput.addEventListener("input", (e) => {
+  currentQuery = e.target.value;
+  render();
+});
+
+sortSelect.addEventListener("change", (e) => {
+  currentSort = e.target.value;
+  render();
+});
+
+cardsGrid.addEventListener("click", (e) => {
+  const saveBtn = e.target.closest("[data-save-id]");
+  if (saveBtn) {
+    e.stopPropagation();
+    const id = saveBtn.dataset.saveId;
+    if (savedIds.has(id)) savedIds.delete(id);
+    else savedIds.add(id);
+    render();
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card) {
+    const item = allOpportunities.find((o) => o.id === card.dataset.id);
+    if (item) openDetailModal(item);
+  }
+});
+
+calendarView.addEventListener("click", (e) => {
+  const icsBtn = e.target.closest("[data-ics-id]");
+  if (icsBtn) {
+    const item = allOpportunities.find((o) => o.id === icsBtn.dataset.icsId);
+    if (item) downloadICS(item);
+    return;
+  }
+  const openBtn = e.target.closest("[data-open-id]");
+  if (openBtn) {
+    const item = allOpportunities.find((o) => o.id === openBtn.dataset.openId);
+    if (item) openDetailModal(item);
+  }
+});
+
+document.getElementById("closeDetailModal").addEventListener("click", closeDetailModal);
+detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeDetailModal(); });
+document.getElementById("modalIcsBtn").addEventListener("click", () => { if (activeOpportunity) downloadICS(activeOpportunity); });
+document.getElementById("modalSaveBtn").addEventListener("click", () => {
+  if (!activeOpportunity) return;
+  if (savedIds.has(activeOpportunity.id)) savedIds.delete(activeOpportunity.id);
+  else savedIds.add(activeOpportunity.id);
+  document.getElementById("modalSaveBtn").textContent = savedIds.has(activeOpportunity.id) ? "已收藏 🔖" : "收藏";
+  render();
+});
+
+document.getElementById("openPrefsBtn").addEventListener("click", openPrefsModal);
+document.getElementById("closePrefsModal").addEventListener("click", closePrefsModal);
+prefsModal.addEventListener("click", (e) => { if (e.target === prefsModal) closePrefsModal(); });
+
+document.getElementById("yearOptions").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-year]");
+  if (!btn) return;
+  draftPrefs.year = btn.dataset.year;
+  syncPrefsUI();
+});
+
+document.getElementById("tagOptions").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-tag]");
+  if (!btn) return;
+  const tag = btn.dataset.tag;
+  if (draftPrefs.tags.includes(tag)) draftPrefs.tags = draftPrefs.tags.filter((t) => t !== tag);
+  else draftPrefs.tags.push(tag);
+  syncPrefsUI();
+});
+
+document.getElementById("savePrefsBtn").addEventListener("click", () => {
+  prefs = draftPrefs;
+  localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+  closePrefsModal();
+  render();
+});
+
+document.getElementById("clearPrefsBtn").addEventListener("click", () => {
+  draftPrefs = { year: "", tags: [] };
+  prefs = { year: "", tags: [] };
+  localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+  syncPrefsUI();
+  render();
+});
+
+// Load data
+fetch("./opportunities.json")
+  .then((res) => res.json())
+  .then((data) => {
+    allOpportunities = data.opportunities || [];
+    lastUpdatedEl.textContent = data.lastUpdated || "-";
+    render();
+  })
+  .catch(() => {
+    cardsGrid.innerHTML = '<div class="empty-state">暫時未能載入資料，請稍後重新整理。</div>';
+  });
