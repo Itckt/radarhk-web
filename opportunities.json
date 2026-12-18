@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-18",
   "opportunities": [
     {
       "id": "plk-inno-makethon-2026",
@@ -112,6 +112,34 @@
       "tags": ["創業", "AI", "科技"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
       "url": "https://www.cyberport.hk"
+    },
+    {
+      "id": "ydc-dare-to-change-2027",
+      "title": "青企局「敢闖。敢創」創業比賽（Dare to Change）大專組",
+      "category": "創業",
+      "organizer": "青年企業家發展局（YDC）",
+      "deadline": "2027-01-29",
+      "deadlineNote": "下午 5:00 截止網上報名",
+      "summary": "香港大專生指標性創業比賽，設總值逾 HK$100,000 創業基金及一對一業界導師指導（Meet Your Mentor），優秀隊伍更有機會獲推薦參與 HKSTP IDEATION 計劃。",
+      "eligibility": "香港大專院校全日制學生及近年大專畢業生",
+      "benefit": "總值逾 HK$100,000 創業基金＋一對一導師指導＋HKSTP IDEATION 推薦機會",
+      "tags": ["創業", "商業", "創科"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.ydc.org.hk"
+    },
+    {
+      "id": "asean-internship-2027",
+      "title": "東盟實習計劃 2027（ASEAN Internship Scheme）",
+      "category": "實習",
+      "organizer": "香港特區政府駐東盟經貿辦（HKETO）及本地參與大專院校",
+      "deadline": "2027-01-05",
+      "deadlineNote": "各大學校內截止日期不同（部分院校為 1 月 5 日），請查閱所屬大學就業中心公告",
+      "summary": "暑假前往東盟地區（如新加坡、曼谷、雅加達等）企業及機構實習，累積海外職場經驗並拓展區域人脈。",
+      "eligibility": "本地參與大專院校全日制學生",
+      "benefit": "暑期東盟海外實習機會＋大學／機構支援",
+      "tags": ["海外交流", "商業", "實習"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.hketosin.gov.hk"
     }
   ]
 }
