@@ -1,6 +1,34 @@
 {
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-19",
   "opportunities": [
+    {
+      "id": "gs1-iot-data-hackathon-2027",
+      "title": "IOT Data Hackathon 2027（第 4 屆）",
+      "category": "比賽",
+      "organizer": "GS1 Hong Kong · 數碼港 · 香港科技園公司（HKSTP）",
+      "deadline": "2026-12-20",
+      "deadlineNote": "12 月 20 日截止報名（2027 年 1 月 8 日 Kick-off；2 月 15 日交初稿；3 月 20–21 日 Hack Day & Pitch Day）",
+      "summary": "免費參加，最多 6 人一隊（學生組須最少 1 名成員就讀香港大專院校）。運用 IoT、開放數據及替代數據解決「Data for Business」（智慧商業／供應鏈／物流）或「Data for Good」（智慧生活／健康／ESG）真實難題。",
+      "eligibility": "大專生（學生組，最多 6 人一隊，須最少 1 名成員就讀香港大專院校）",
+      "benefit": "學生組冠軍 HK$5,000＋直通數碼港創意微型基金（CCMF）HK$100,000 資助機會；亞軍 HK$3,000、季軍 HK$2,000、最佳 ESG 獎 HK$2,000＋實習及導師配對",
+      "tags": ["科技", "ESG", "商業", "創業"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.gs1hk.org/iotdatahackathon"
+    },
+    {
+      "id": "cityuhk-business-case-comp-2027",
+      "title": "CityUHK Business Case Competition 2027",
+      "category": "比賽",
+      "organizer": "香港城市大學商學院及市場營銷學系 · Sony Corporation of Hong Kong",
+      "deadline": "2026-12-28",
+      "deadlineNote": "12 月 28 日截止報名（2027 年 1 月 4–8 日作賽）",
+      "summary": "與 Sony 合作真實商業個案，開放予全港教資會資助大學任何學系本科生。1 月 4 日開賽及發放個案，初賽限時 36 小時提交方案，晉級隊伍於 1 月 8 日參與準決賽、總決賽簡報、Q&A 及頒獎晚宴。",
+      "eligibility": "全港教資會（UGC）資助大學全日制本科生，不限學系（剛好 4 人同校組隊；交換生及訪問生除外）",
+      "benefit": "冠軍 HK$10,000、亞軍 HK$6,000、季軍 HK$4,000、優異獎 HK$2,000（每隊 Sony 禮券）＋六強個人證書",
+      "tags": ["商業"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.cb.cityu.edu.hk/student-life/cityuhk-business-case-competition-2027"
+    },
     {
       "id": "plk-inno-makethon-2026",
       "title": "保良局 Inno Makethon（百人創客馬拉松 2.0）",
