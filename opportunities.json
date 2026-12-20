@@ -1,6 +1,34 @@
 {
-  "lastUpdated": "2026-12-19",
+  "lastUpdated": "2026-12-20",
   "opportunities": [
+    {
+      "id": "aia-scholarships-2026-27",
+      "title": "友邦獎學金 2026/27（AIA Scholarships）",
+      "category": "獎學金",
+      "organizer": "友邦慈善基金（AIA Foundation）及 10 間本地參與大學",
+      "deadline": "2027-01-14",
+      "deadlineNote": "各大學校內截止日期不同（例如 HKU 為 12 月 29 日中午 12 時、HKBU 為 1 月 14 日下午 5 時半），請查閱所屬大學學生事務處公告",
+      "summary": "為 10 間本地參與大學嘅全日制一年級本地本科生提供每年 HK$50,000 獎學金，正常修業年期內可續領，嘉許學業成績優秀及積極參與社區服務嘅同學。",
+      "eligibility": "10 間本地參與大學全日制一年級（Year 1）本地本科生（須具良好學業成績及社區服務紀錄）",
+      "benefit": "每年 HK$50,000 獎學金（正常修業年期內可續領）",
+      "tags": ["獎學金", "社會服務", "Year 1"],
+      "years": ["Year 1"],
+      "url": "https://www.aia.com.hk"
+    },
+    {
+      "id": "swire-summer-internship-2027",
+      "title": "太古暑期實習計劃 2027（Swire Summer Internship Programme）",
+      "category": "實習",
+      "organizer": "太古集團（Swire）",
+      "deadline": "2027-01-31",
+      "deadlineNote": "2026 年 12 月 28 日開放申請，2027 年 1 月 31 日 23:59（HKT）截止；實習期為 2027 年 7 月 2 日至 8 月 20 日",
+      "summary": "太古集團旗艦暑期實習計劃，讓大學生於暑假深入太古旗下多元業務接觸真實商業運作，累積企業實戰經驗。",
+      "eligibility": "本地或海外大學全日制本科生（須可全程參與 2027 年 7 月 2 日至 8 月 20 日實習期）",
+      "benefit": "7 星期太古集團有薪暑期實習＋跨業務體驗及指導",
+      "tags": ["實習", "商業"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://careers.swire.com"
+    },
     {
       "id": "gs1-iot-data-hackathon-2027",
       "title": "IOT Data Hackathon 2027（第 4 屆）",
