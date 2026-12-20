@@ -2,6 +2,34 @@
   "lastUpdated": "2026-12-20",
   "opportunities": [
     {
+      "id": "hsbc-global-scholarship-2027-28",
+      "title": "滙豐環球獎學金 2027/28（HSBC Global Scholarship）",
+      "category": "獎學金",
+      "organizer": "滙豐香港（HSBC）及本地參與大學",
+      "deadline": "2027-01-08",
+      "deadlineNote": "2027 年 1 月 8 日下午 6:00（HKT）截止（各大學校內提名程序略有不同，請查閱所屬大學公告）",
+      "summary": "前稱「滙豐海外獎學金」，資助本地非應屆本科生前往海外（環球組最高 HK$300,000）或中國內地（內地組 HK$25,000）大學交流一學期或一學年，涵蓋學費、機票及食宿。",
+      "eligibility": "香港永久性居民、本地資助大學全日制非應屆本科生（建議 cGPA ≥ 3.7；環球組須具 IELTS ≥ 6.5 或 TOEFL ≥ 90）",
+      "benefit": "環球組最高 HK$300,000（包學費、來回機票及食宿）；內地組 HK$25,000",
+      "tags": ["獎學金", "海外交流", "社會服務"],
+      "years": ["Year 1", "Year 2", "Year 3"],
+      "url": "https://www.about.hsbc.com.hk"
+    },
+    {
+      "id": "if-design-student-award-2027",
+      "title": "iF 設計學生獎 2027（iF Design Student Award）",
+      "category": "比賽",
+      "organizer": "iF Design（德國 iF 國際論壇設計）",
+      "deadline": "2027-02-03",
+      "deadlineNote": "2027 年 2 月 3 日 23:59（CET）截止提交（免費參賽；2027 年 6 月於紐約舉行頒獎禮）",
+      "summary": "全球最具代表性嘅學生設計大獎之一，免費參加，個人或最多 4 人組隊。圍繞聯合國 15 項可持續發展目標（UN SDGs 1–15）提交創新概念設計（毋須實體原型），不限學系。",
+      "eligibility": "大專院校在讀本科生、研究生、博士生及畢業兩年內畢業生（個人或最多 4 人組隊，全英文提交）",
+      "benefit": "總獎金 EUR 50,000＋iF 得獎標誌認證＋全球展覽及媒體曝光",
+      "tags": ["設計", "ESG", "國際比賽"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://ifdesign.com/en/if-design-student-award"
+    },
+    {
       "id": "aia-scholarships-2026-27",
       "title": "友邦獎學金 2026/27（AIA Scholarships）",
       "category": "獎學金",
