@@ -1,6 +1,62 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "opportunities": [
+    {
+      "id": "hk-ai-challenge-2027",
+      "title": "Hong Kong AI Challenge 2027",
+      "category": "比賽",
+      "organizer": "Workclub · Superbash（總決賽於 HKSTP 科學園舉行）",
+      "deadline": "2027-02-28",
+      "deadlineNote": "2 月 1 日開放報名；2 月 28 日 23:59 HKT 截止首輪 1 頁 PDF 提案（3/21 次輪影片及 Deck；4/17 HKSTP 總決賽）",
+      "summary": "主題「The Future of Work」：毋須寫程式經驗、不限學科背景，1–3 人組隊（可個人參賽）。挑選學生、求職者、員工或僱主面對嘅真實問題，設計易用 AI 方案；十強於 HKSTP 科學園現場 Pitch 及 Demo。",
+      "eligibility": "不限背景及學科，毋須寫程式經驗（1–3 人組隊，可個人參賽）",
+      "benefit": "冠亞季軍獎盃＋Workclub 2027 實習終面快速通道（Fast-track to final interview）",
+      "tags": ["AI", "科技", "商業"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://hac-2027.com"
+    },
+    {
+      "id": "hkbu-university-literary-award-2027",
+      "title": "香港浸會大學「大學文學獎」大專組（2027）",
+      "category": "比賽",
+      "organizer": "香港浸會大學語文中心",
+      "deadline": "2027-02-03",
+      "deadlineNote": "2027 年 2 月 3 日（星期三）截稿",
+      "summary": "全港大專生指標性中文文學創作獎，設小說（不超 7,000 字）、散文（不超 4,000 字）及新詩（不超 150 行）三組，均須個人原創中文作品。",
+      "eligibility": "香港大學／大專院校在校生（含副學士及專上學院）、全職／兼職研究生或離校未滿 3 年畢業生（個人參賽）",
+      "benefit": "各組別冠軍 HK$8,000、亞軍 HK$5,000、季軍 HK$4,000、優異獎 HK$1,000（連獎狀／獎盃）＋嘉許獎",
+      "tags": ["寫作", "文學"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://lc.hkbu.edu.hk"
+    },
+    {
+      "id": "hsbc-global-scholarship-2027",
+      "title": "滙豐環球獎學金 2027/28（HSBC Global Scholarship）",
+      "category": "獎學金",
+      "organizer": "滙豐銀行慈善基金（The Hongkong Bank Foundation）及本地參與大學",
+      "deadline": "2027-01-21",
+      "deadlineNote": "各大學校內提名截止日期不同（如部分院校於 1 月上旬至 1 月下旬截止），請盡快查閱所屬大學獎學金或國際事務處公告",
+      "summary": "原「滙豐海外獎學金」升級版，資助本地非應屆本科生到海外或中國內地交流一學期或一學年。全球組最高資助 HK$300,000（涵蓋學費、機票、住宿及部分生活費），內地組定額 HK$25,000；需完成最少 16 小時社區服務。",
+      "eligibility": "香港永久性居民、本地參與大學全日制非應屆本科生（建議 cGPA ≥ 3.7；海外組須達 IELTS ≥ 6.5 或 TOEFL ≥ 90，並具經濟需要）",
+      "benefit": "海外組最高 HK$300,000（機票、學費及食宿）／內地組 HK$25,000",
+      "tags": ["海外交流", "獎學金", "社會服務"],
+      "years": ["Year 1", "Year 2", "Year 3"],
+      "url": "https://www.hongkongbankfoundation.org.hk"
+    },
+    {
+      "id": "hsbc-hk-scholarship-2027",
+      "title": "滙豐香港獎學金 2026/27（HSBC Hong Kong Scholarship）",
+      "category": "獎學金",
+      "organizer": "滙豐銀行慈善基金（The Hongkong Bank Foundation）及本地參與大學",
+      "deadline": "2027-01-21",
+      "deadlineNote": "各大學校內截止日期多為 1 月中下旬（請查閱所屬大學學生事務處公告）",
+      "summary": "表揚學業成績優秀、積極參與課外活動及社區服務、同時具經濟需要嘅本地全日制本科生，不限學系。得獎者需於下學年完成最少 16 小時義工／社區服務。",
+      "eligibility": "本地全日制本科生，不限學系（cGPA ≥ 3.40、具經濟需要、未曾獲此獎學金）",
+      "benefit": "每位得獎者 HK$50,000 獎學金",
+      "tags": ["獎學金", "社會服務"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.hongkongbankfoundation.org.hk"
+    },
     {
       "id": "hult-prize-2027",
       "title": "Hult Prize 2027（霍特獎 · 主題：Unlimited）",
