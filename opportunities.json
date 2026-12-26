@@ -1,6 +1,34 @@
 {
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-26",
   "opportunities": [
+    {
+      "id": "hk-flower-show-drawing-2027",
+      "title": "香港花卉展覽 2027｜賽馬會學生繪畫比賽（大專組）",
+      "category": "比賽",
+      "organizer": "康樂及文化事務署",
+      "deadline": "2027-01-22",
+      "deadlineNote": "大專生可自行網上報名，超額按報名先後分配名額",
+      "summary": "3 月 12 日上午 9 時至中午 12 時，喺維園即場畫低花展嘅花卉或園林景點。畫法不限，大會提供畫紙，記得自備畫具。",
+      "eligibility": "本地全日制大專生，可自行網上報名，毋須學校代辦。",
+      "benefit": "免費參賽。大專組冠軍可獲獎座、獎狀及 HK$1,200 書券。",
+      "tags": ["繪畫", "藝術", "設計"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.hkflowershow.hk/tc/hkfs/2027/drawing.html"
+    },
+    {
+      "id": "sc-markets-intern-hk-2027",
+      "title": "渣打銀行 Markets Intern Hong Kong 2027",
+      "category": "實習",
+      "organizer": "渣打銀行（Standard Chartered）",
+      "deadline": "2027-01-31",
+      "deadlineNote": "招聘公告列明嘅截止日，職位編號 61046",
+      "summary": "2027 年 6 月喺中環開始，為期 10 星期。按評核結果配對兩個業務範疇，例如交易、銷售或研究。渣打規定每 6 個月只可提交一次申請。",
+      "eligibility": "不限學科，須就讀畢業前一年（倒數第二年），可於 2027 年 6 月實習，並於 2028 年 7 月開始全職工作。",
+      "benefit": "參與金融市場實務項目，接受專業培訓同導師指導。",
+      "tags": ["商業", "金融", "實習"],
+      "years": [],
+      "url": "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB/"
+    },
     {
       "id": "hk-ai-challenge-2027",
       "title": "Hong Kong AI Challenge 2027",
@@ -160,14 +188,25 @@
       "title": "創新科技獎學金 2027",
       "category": "獎學金",
       "organizer": "創新科技署 · 滙豐 · 香港青年協會",
-      "deadline": "2027-01-31",
-      "deadlineNote": "各大學校內提名多於 1 月截止，請查閱所屬大學公告",
+      "deadline": "2027-02-05",
+      "deadlineNote": "學生申請期限由各院校自訂，請盡早向所屬院校學生事務處查詢。",
       "summary": "最高資助 HK$150,000，涵蓋海外／內地大學或機構交流、業界領袖導師配對、社區服務計劃及可選本地實習。",
       "eligibility": "香港永久性居民、本地資助大學全日制非應屆本科生（建議 cGPA ≥ 3.0，不限科系）",
       "benefit": "最高 HK$150,000 資助＋海外交流＋導師配對",
       "tags": ["創科", "海外交流", "社會服務"],
       "years": ["Year 1", "Year 2", "Year 3"],
-      "url": "https://innotechscholarship.hkfyg.org.hk"
+      "url": "https://innotechscholarship.hkfyg.org.hk/en/application-2-2-2/application-form-and-selection-procedures/",
+      "deadlineType": "nomination",
+      "campusExamples": [
+        {
+          "label": "理大：2027 年 1 月 8 日或院系指定日期，以較早者為準。須聯絡學系獎學金聯絡人。",
+          "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/scholarships/application/admin-by-sao/?sc_lang=en"
+        },
+        {
+          "label": "浸大：2027 年 1 月 18 日截止申請。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/Innovation-and-Technology-Scholarship-2026-27.html"
+        }
+      ]
     },
     {
       "id": "hkstp-summer-internship-2027",
@@ -255,3 +294,4 @@
     }
   ]
 }
+

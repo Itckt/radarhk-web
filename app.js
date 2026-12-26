@@ -47,11 +47,27 @@ function getDaysBadge(days) {
   return { text: `仲有 ${days} 日`, cls: "" };
 }
 
+// The date for a nomination is the university's deadline. Students apply earlier.
+function isNomination(item) {
+  return item.deadlineType === "nomination";
+}
+
+function deadlineBadge(item) {
+  if (!isNomination(item)) return getDaysBadge(daysUntil(item.deadline));
+  return daysUntil(item.deadline) < 0
+    ? { text: "提名已截止", cls: "expired" }
+    : { text: "按院校截止", cls: "" };
+}
+
+function nominationLabel(item) {
+  return `大學向主辦方提交提名：${formatDateHK(item.deadline)} 截止（只適用於大學）。`;
+}
+
 function scoreOpportunity(item) {
   let score = 0;
   const days = daysUntil(item.deadline);
   if (days < 0) score -= 100;
-  else if (days <= 30) score += 20;
+  else if (!isNomination(item) && days <= 30) score += 20;
   if (prefs.year && item.years && item.years.includes(prefs.year)) score += 30;
   if (prefs.tags && prefs.tags.length > 0 && item.tags) {
     for (const t of prefs.tags) {
@@ -85,6 +101,10 @@ function getFilteredOpportunities() {
     list.sort((a, b) => b.deadline.localeCompare(a.deadline));
   } else {
     list.sort((a, b) => scoreOpportunity(b) - scoreOpportunity(a) || a.deadline.localeCompare(b.deadline));
+  }
+  // Keep campus-specific dates out of the chronological student deadline list.
+  if (currentSort !== "recommended") {
+    list.sort((a, b) => Number(isNomination(a)) - Number(isNomination(b)));
   }
   return list;
 }
@@ -120,8 +140,7 @@ function renderCards() {
 
   cardsGrid.innerHTML = list
     .map((item) => {
-      const days = daysUntil(item.deadline);
-      const badge = getDaysBadge(days);
+      const badge = deadlineBadge(item);
       const isSaved = savedIds.has(item.id);
       return `
         <article class="card" data-id="${item.id}">
@@ -140,7 +159,7 @@ function renderCards() {
             ${(item.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="card-footer">
-            <span class="deadline-date">📅 ${formatDateHK(item.deadline)}截止</span>
+            <span class="deadline-date">📅 ${isNomination(item) ? "學生申請" : formatDateHK(item.deadline) + "截止"}</span>
             <span class="days-pill ${badge.cls}">${badge.text}</span>
           </div>
         </article>
@@ -154,7 +173,7 @@ function renderCalendar() {
   const groups = new Map();
   for (const item of sorted) {
     const [y, m] = item.deadline.split("-");
-    const key = `${y} 年 ${Number(m)} 月`;
+    const key = isNomination(item) ? "校內申請期限因校而異" : `${y} 年 ${Number(m)} 月`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
@@ -167,20 +186,21 @@ function renderCalendar() {
           ${items
             .map((item) => {
               const d = Number(item.deadline.split("-")[2]);
-              const badge = getDaysBadge(daysUntil(item.deadline));
+              const badge = deadlineBadge(item);
               return `
                 <div class="calendar-item">
                   <div class="calendar-item-left">
-                    <div class="cal-date-box">${d} 日</div>
+                    <div class="cal-date-box">${isNomination(item) ? "各校" : d + " 日"}</div>
                     <div>
                       <span class="cat-badge cat-${item.category}">${item.category}</span>
                       <strong> ${item.title}</strong>
                       <div class="muted">${item.organizer} · ${item.deadlineNote || ""}</div>
+                      ${isNomination(item) ? `<div class="muted">${nominationLabel(item)}</div>` : ""}
                     </div>
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
                     <span class="days-pill ${badge.cls}">${badge.text}</span>
-                    <button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>
+                    ${isNomination(item) ? "" : `<button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>`}
                     <button class="btn-outline" data-open-id="${item.id}" type="button">詳情</button>
                   </div>
                 </div>
@@ -212,6 +232,7 @@ function render() {
 }
 
 function downloadICS(item) {
+  if (isNomination(item)) return;
   const ymd = item.deadline.replace(/-/g, "");
   const dtEnd = ymd;
   const ics = [
@@ -243,7 +264,7 @@ function downloadICS(item) {
 const detailModal = document.getElementById("detailModal");
 function openDetailModal(item) {
   activeOpportunity = item;
-  const badge = getDaysBadge(daysUntil(item.deadline));
+  const badge = deadlineBadge(item);
   document.getElementById("modalBadges").innerHTML = `
     <span class="cat-badge cat-${item.category}">${item.category}</span>
     <span class="days-pill ${badge.cls}">${badge.text}</span>
@@ -253,7 +274,26 @@ function openDetailModal(item) {
   document.getElementById("modalSummary").textContent = item.summary;
   document.getElementById("modalEligibility").textContent = item.eligibility || "香港大專生";
   document.getElementById("modalBenefit").textContent = item.benefit || "詳見官方頁面";
-  document.getElementById("modalDeadline").textContent = `${formatDateHK(item.deadline)}${item.deadlineNote ? `（${item.deadlineNote}）` : ""}`;
+  const deadlineEl = document.getElementById("modalDeadline");
+  document.getElementById("modalIcsBtn").classList.toggle("hidden", isNomination(item));
+  if (isNomination(item)) {
+    deadlineEl.textContent = item.deadlineNote;
+    for (const campus of item.campusExamples) {
+      const row = document.createElement("div");
+      const link = document.createElement("a");
+      link.href = campus.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = campus.label + " ↗";
+      row.appendChild(link);
+      deadlineEl.appendChild(row);
+    }
+    const nomination = document.createElement("div");
+    nomination.textContent = nominationLabel(item);
+    deadlineEl.appendChild(nomination);
+  } else {
+    deadlineEl.textContent = `${formatDateHK(item.deadline)}${item.deadlineNote ? `（${item.deadlineNote}）` : ""}`;
+  }
   document.getElementById("modalSourceLink").href = item.url;
   document.getElementById("modalSaveBtn").textContent = savedIds.has(item.id) ? "已收藏 🔖" : "收藏";
   detailModal.classList.remove("hidden");
@@ -400,7 +440,7 @@ document.getElementById("clearPrefsBtn").addEventListener("click", () => {
 });
 
 // Load data
-fetch("./opportunities.json")
+fetch("./opportunities.json", { cache: "no-cache" })
   .then((res) => res.json())
   .then((data) => {
     allOpportunities = data.opportunities || [];
@@ -410,3 +450,4 @@ fetch("./opportunities.json")
   .catch(() => {
     cardsGrid.innerHTML = '<div class="empty-state">暫時未能載入資料，請稍後重新整理。</div>';
   });
+
