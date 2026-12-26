@@ -52,7 +52,18 @@ function isNomination(item) {
   return item.deadlineType === "nomination";
 }
 
+function hasCampusDeadlines(item) {
+  return item.deadlineType === "campus" || isNomination(item);
+}
+
+// Undated opportunities stay outside the chronological deadline list.
+function compareDeadlines(a, b) {
+  if (!a.deadline || !b.deadline) return Number(!a.deadline) - Number(!b.deadline);
+  return a.deadline.localeCompare(b.deadline);
+}
+
 function deadlineBadge(item) {
+  if (item.deadlineType === "campus") return { text: "按院校截止", cls: "" };
   if (!isNomination(item)) return getDaysBadge(daysUntil(item.deadline));
   return daysUntil(item.deadline) < 0
     ? { text: "提名已截止", cls: "expired" }
@@ -65,9 +76,11 @@ function nominationLabel(item) {
 
 function scoreOpportunity(item) {
   let score = 0;
-  const days = daysUntil(item.deadline);
-  if (days < 0) score -= 100;
-  else if (!isNomination(item) && days <= 30) score += 20;
+  if (item.deadline) {
+    const days = daysUntil(item.deadline);
+    if (days < 0) score -= 100;
+    else if (!isNomination(item) && days <= 30) score += 20;
+  }
   if (prefs.year && item.years && item.years.includes(prefs.year)) score += 30;
   if (prefs.tags && prefs.tags.length > 0 && item.tags) {
     for (const t of prefs.tags) {
@@ -96,15 +109,15 @@ function getFilteredOpportunities() {
   }
 
   if (currentSort === "soonest") {
-    list.sort((a, b) => a.deadline.localeCompare(b.deadline));
+    list.sort(compareDeadlines);
   } else if (currentSort === "latest") {
-    list.sort((a, b) => b.deadline.localeCompare(a.deadline));
+    list.sort((a, b) => compareDeadlines(b, a));
   } else {
-    list.sort((a, b) => scoreOpportunity(b) - scoreOpportunity(a) || a.deadline.localeCompare(b.deadline));
+    list.sort((a, b) => scoreOpportunity(b) - scoreOpportunity(a) || compareDeadlines(a, b));
   }
   // Keep campus-specific dates out of the chronological student deadline list.
   if (currentSort !== "recommended") {
-    list.sort((a, b) => Number(isNomination(a)) - Number(isNomination(b)));
+    list.sort((a, b) => Number(hasCampusDeadlines(a)) - Number(hasCampusDeadlines(b)));
   }
   return list;
 }
@@ -159,7 +172,7 @@ function renderCards() {
             ${(item.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="card-footer">
-            <span class="deadline-date">📅 ${isNomination(item) ? "學生申請" : formatDateHK(item.deadline) + "截止"}</span>
+            <span class="deadline-date">📅 ${hasCampusDeadlines(item) ? "學生申請" : formatDateHK(item.deadline) + "截止"}</span>
             <span class="days-pill ${badge.cls}">${badge.text}</span>
           </div>
         </article>
@@ -169,11 +182,14 @@ function renderCards() {
 }
 
 function renderCalendar() {
-  const sorted = [...allOpportunities].sort((a, b) => a.deadline.localeCompare(b.deadline));
+  const sorted = [...allOpportunities].sort(compareDeadlines);
   const groups = new Map();
   for (const item of sorted) {
-    const [y, m] = item.deadline.split("-");
-    const key = isNomination(item) ? "校內申請期限因校而異" : `${y} 年 ${Number(m)} 月`;
+    let key = "校內申請期限因校而異";
+    if (!hasCampusDeadlines(item)) {
+      const [y, m] = item.deadline.split("-");
+      key = `${y} 年 ${Number(m)} 月`;
+    }
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
@@ -185,12 +201,13 @@ function renderCalendar() {
         <div class="calendar-list">
           ${items
             .map((item) => {
-              const d = Number(item.deadline.split("-")[2]);
+              const campus = hasCampusDeadlines(item);
+              const dateLabel = campus ? "各校" : Number(item.deadline.split("-")[2]) + " 日";
               const badge = deadlineBadge(item);
               return `
                 <div class="calendar-item">
                   <div class="calendar-item-left">
-                    <div class="cal-date-box">${isNomination(item) ? "各校" : d + " 日"}</div>
+                    <div class="cal-date-box">${dateLabel}</div>
                     <div>
                       <span class="cat-badge cat-${item.category}">${item.category}</span>
                       <strong> ${item.title}</strong>
@@ -200,7 +217,7 @@ function renderCalendar() {
                   </div>
                   <div style="display:flex;gap:8px;align-items:center;">
                     <span class="days-pill ${badge.cls}">${badge.text}</span>
-                    ${isNomination(item) ? "" : `<button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>`}
+                    ${campus ? "" : `<button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>`}
                     <button class="btn-outline" data-open-id="${item.id}" type="button">詳情</button>
                   </div>
                 </div>
@@ -232,7 +249,7 @@ function render() {
 }
 
 function downloadICS(item) {
-  if (isNomination(item)) return;
+  if (hasCampusDeadlines(item) || !item.deadline) return;
   const ymd = item.deadline.replace(/-/g, "");
   const dtEnd = ymd;
   const ics = [
@@ -275,8 +292,8 @@ function openDetailModal(item) {
   document.getElementById("modalEligibility").textContent = item.eligibility || "香港大專生";
   document.getElementById("modalBenefit").textContent = item.benefit || "詳見官方頁面";
   const deadlineEl = document.getElementById("modalDeadline");
-  document.getElementById("modalIcsBtn").classList.toggle("hidden", isNomination(item));
-  if (isNomination(item)) {
+  document.getElementById("modalIcsBtn").classList.toggle("hidden", hasCampusDeadlines(item));
+  if (hasCampusDeadlines(item)) {
     deadlineEl.textContent = item.deadlineNote;
     for (const campus of item.campusExamples) {
       const row = document.createElement("div");
@@ -288,13 +305,17 @@ function openDetailModal(item) {
       row.appendChild(link);
       deadlineEl.appendChild(row);
     }
-    const nomination = document.createElement("div");
-    nomination.textContent = nominationLabel(item);
-    deadlineEl.appendChild(nomination);
+    if (isNomination(item)) {
+      const nomination = document.createElement("div");
+      nomination.textContent = nominationLabel(item);
+      deadlineEl.appendChild(nomination);
+    }
   } else {
     deadlineEl.textContent = `${formatDateHK(item.deadline)}${item.deadlineNote ? `（${item.deadlineNote}）` : ""}`;
   }
-  document.getElementById("modalSourceLink").href = item.url;
+  const source = document.getElementById("modalSourceLink");
+  source.href = item.url;
+  source.textContent = item.deadlineType === "campus" ? "查看基金會官網 ↗" : "前往官方來源報名 ↗";
   document.getElementById("modalSaveBtn").textContent = savedIds.has(item.id) ? "已收藏 🔖" : "收藏";
   detailModal.classList.remove("hidden");
 }

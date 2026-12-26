@@ -62,8 +62,19 @@
       "title": "滙豐環球獎學金 2027/28（HSBC Global Scholarship）",
       "category": "獎學金",
       "organizer": "滙豐銀行慈善基金（The Hongkong Bank Foundation）及本地參與大學",
-      "deadline": "2027-01-21",
-      "deadlineNote": "各大學校內提名截止日期不同（如部分院校於 1 月上旬至 1 月下旬截止），請盡快查閱所屬大學獎學金或國際事務處公告",
+      "deadline": null,
+      "deadlineType": "campus",
+      "deadlineNote": "學生申請按院校截止。請查閱所屬院校的最新公告，其他院校的日期未必適用。",
+      "campusExamples": [
+        {
+          "label": "THEi：2027 年 1 月 8 日下午 6 時（香港時間）截止申請。",
+          "url": "https://thei.edu.hk/application-for-the-hsbc-global-scholarship-2027-28/"
+        },
+        {
+          "label": "浸大：2027 年 1 月 8 日下午 6 時（香港時間）截止申請。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/HSBC-Global-Scholarship-2027-28.html"
+        }
+      ],
       "summary": "原「滙豐海外獎學金」升級版，資助本地非應屆本科生到海外或中國內地交流一學期或一學年。全球組最高資助 HK$300,000（涵蓋學費、機票、住宿及部分生活費），內地組定額 HK$25,000；需完成最少 16 小時社區服務。",
       "eligibility": "香港永久性居民、本地參與大學全日制非應屆本科生（建議 cGPA ≥ 3.7；海外組須達 IELTS ≥ 6.5 或 TOEFL ≥ 90，並具經濟需要）",
       "benefit": "海外組最高 HK$300,000（機票、學費及食宿）／內地組 HK$25,000",
