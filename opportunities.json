@@ -1,6 +1,20 @@
 {
-  "lastUpdated": "2026-12-26",
+  "lastUpdated": "2026-12-27",
   "opportunities": [
+    {
+      "id": "hkrrls-ip-creation-2027",
+      "title": "全港校際尊重知識產權創作比賽 2026/27｜動畫／微電影（高中及大專組）",
+      "category": "比賽",
+      "organizer": "香港書刊版權授權協會（HKRRLS）",
+      "deadline": "2027-01-15",
+      "deadlineNote": "2027 年 1 月 15 日（星期五）截止網上報名及提交作品連結（4 月下旬通知得獎者，6 月舉行頒獎禮）",
+      "summary": "主題「智用AI拓新思 知識產權護創意」：製作不超過 3 分鐘原創動畫或微電影（16:9、1080P、須附英文字幕），並公開發佈至指定社交平台加 #hkrrls 標籤，推廣負責任使用 AI 同尊重知識產權。",
+      "eligibility": "本地大專生及中四至中六學生，不限學系（個人或最多 4 人組隊參賽）。",
+      "benefit": "金獎 HK$5,000、銀獎 HK$4,000、銅獎 HK$3,000、優異獎 HK$1,000 數碼產品現金禮券；另設「智用AI尊重知識產權特別獎」HK$6,000 及香港—新加坡跨地域特別獎（金獎 HK$6,000）；每位參賽者均可獲參與證書。",
+      "tags": ["AI", "創作", "短片"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://hkrrls-award.hk/high_school_and_college_groups.asp"
+    },
     {
       "id": "hk-flower-show-drawing-2027",
       "title": "香港花卉展覽 2027｜賽馬會學生繪畫比賽（大專組）",
