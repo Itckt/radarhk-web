@@ -8,8 +8,37 @@ let currentSort = "recommended";
 let currentQuery = "";
 let activeOpportunity = null;
 
-let savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]"));
-let prefs = JSON.parse(localStorage.getItem(STORAGE_PREFS) || '{"year":"","tags":[]}');
+const { hongKongDay, hasCampusDeadlines, makeICS } = RadarDeadlines;
+let todayHK = hongKongDay();
+const storageNotice = document.getElementById("storageNotice");
+
+function readSetting(key, valid, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const value = JSON.parse(raw);
+    if (valid(value)) return value;
+  } catch {
+    // Browsers can block storage or leave unreadable data from an older version.
+  }
+  storageNotice.textContent = "讀唔到部分收藏或配對設定，你仍然可以瀏覽機會同下載日曆。";
+  storageNotice.classList.remove("hidden");
+  return fallback;
+}
+
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    storageNotice.textContent = "未能儲存今次更改。重新整理或關閉分頁後，更改可能會消失。";
+    storageNotice.classList.remove("hidden");
+  }
+}
+
+const isStringList = value => Array.isArray(value) && value.every(item => typeof item === "string");
+const savedIds = new Set(readSetting(STORAGE_SAVED, isStringList, []));
+let prefs = readSetting(STORAGE_PREFS, value => typeof value?.year === "string" && isStringList(value.tags),
+  { year: "", tags: [] });
 
 const cardsGrid = document.getElementById("cardsGrid");
 const calendarView = document.getElementById("calendarView");
@@ -22,17 +51,14 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const prefBanner = document.getElementById("prefBanner");
 
-function saveState() {
-  localStorage.setItem(STORAGE_SAVED, JSON.stringify([...savedIds]));
-  savedCountEl.textContent = savedIds.size;
+function toggleSaved(id) {
+  if (savedIds.has(id)) savedIds.delete(id);
+  else savedIds.add(id);
+  saveSetting(STORAGE_SAVED, [...savedIds]);
 }
 
 function daysUntil(dateStr) {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const [y, m, d] = dateStr.split("-").map(Number);
-  const target = new Date(y, m - 1, d);
-  return Math.round((target - today) / (1000 * 60 * 60 * 24));
+  return RadarDeadlines.daysUntil(dateStr, todayHK);
 }
 
 function formatDateHK(dateStr) {
@@ -52,9 +78,17 @@ function isNomination(item) {
   return item.deadlineType === "nomination";
 }
 
-function hasCampusDeadlines(item) {
-  return item.deadlineType === "campus" || isNomination(item);
+function refreshDay() {
+  const nextDay = hongKongDay();
+  if (nextDay === todayHK) return;
+  todayHK = nextDay;
+  if (!allOpportunities.length) return;
+  render();
+  if (activeOpportunity) renderModalBadges(activeOpportunity);
 }
+
+setInterval(refreshDay, 30000);
+document.addEventListener("visibilitychange", refreshDay);
 
 // Undated opportunities stay outside the chronological deadline list.
 function compareDeadlines(a, b) {
@@ -131,9 +165,10 @@ function renderPrefBanner() {
   if (prefs.year) parts.push(`年級：${prefs.year}`);
   if (prefs.tags.length) parts.push(`方向：${prefs.tags.join("、")}`);
   prefBanner.innerHTML = `
-    <span>🎯 已啟用個人化推薦（${parts.join(" · ")}）</span>
+    <span></span>
     <button class="btn-outline" type="button" id="editPrefsInline">修改</button>
   `;
+  prefBanner.querySelector("span").textContent = `🎯 已啟用個人化推薦（${parts.join(" · ")}）`;
   prefBanner.classList.remove("hidden");
   document.getElementById("editPrefsInline").addEventListener("click", openPrefsModal);
 }
@@ -144,7 +179,7 @@ function renderCards() {
 
   if (list.length === 0) {
     cardsGrid.innerHTML = `<div class="empty-state">${
-      currentView === "saved"
+      currentView === "saved" && !currentQuery.trim() && currentCategory === "全部"
         ? "你暫時未收藏任何機會，去「探索機會」撳書籤記低心水項目啦！"
         : "搵唔到符合條件嘅機會，試下轉其他關鍵字或分類。"
     }</div>`;
@@ -162,7 +197,7 @@ function renderCards() {
               <span class="cat-badge cat-${item.category}">${item.category}</span>
               <p class="card-org">${item.organizer}</p>
             </div>
-            <button class="save-icon-btn ${isSaved ? "saved" : ""}" data-save-id="${item.id}" title="${isSaved ? "取消收藏" : "收藏"}" aria-label="收藏">
+            <button class="save-icon-btn ${isSaved ? "saved" : ""}" data-save-id="${item.id}" title="${isSaved ? "取消收藏" : "收藏"}" aria-label="收藏" aria-pressed="${isSaved}">
               ${isSaved ? "🔖" : "☆"}
             </button>
           </div>
@@ -215,7 +250,7 @@ function renderCalendar() {
                       ${isNomination(item) ? `<div class="muted">${nominationLabel(item)}</div>` : ""}
                     </div>
                   </div>
-                  <div style="display:flex;gap:8px;align-items:center;">
+                  <div class="calendar-actions">
                     <span class="days-pill ${badge.cls}">${badge.text}</span>
                     ${campus ? "" : `<button class="btn-secondary" data-ics-id="${item.id}" type="button">加入日曆</button>`}
                     <button class="btn-outline" data-open-id="${item.id}" type="button">詳情</button>
@@ -231,7 +266,7 @@ function renderCalendar() {
 }
 
 function render() {
-  saveState();
+  savedCountEl.textContent = savedIds.size;
   renderPrefBanner();
   if (currentView === "calendar") {
     heroSection.classList.add("hidden");
@@ -249,23 +284,8 @@ function render() {
 }
 
 function downloadICS(item) {
-  if (hasCampusDeadlines(item) || !item.deadline) return;
-  const ymd = item.deadline.replace(/-/g, "");
-  const dtEnd = ymd;
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Radar HK//Opportunities//ZH",
-    "BEGIN:VEVENT",
-    `UID:${item.id}@radarhk.app`,
-    `DTSTART;VALUE=DATE:${ymd}`,
-    `DTEND;VALUE=DATE:${dtEnd}`,
-    `SUMMARY:[截止] ${item.title}`,
-    `DESCRIPTION:${item.organizer} - ${item.summary}\\n官方來源：${item.url}\\n整理自 Radar HK (https://radarhk.app)`,
-    `URL:${item.url}`,
-    "END:VEVENT",
-    "END:VCALENDAR"
-  ].join("\r\n");
+  const ics = makeICS(item);
+  if (!ics) return;
 
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const link = document.createElement("a");
@@ -274,18 +294,22 @@ function downloadICS(item) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 // Detail modal
 const detailModal = document.getElementById("detailModal");
-function openDetailModal(item) {
-  activeOpportunity = item;
+function renderModalBadges(item) {
   const badge = deadlineBadge(item);
   document.getElementById("modalBadges").innerHTML = `
     <span class="cat-badge cat-${item.category}">${item.category}</span>
     <span class="days-pill ${badge.cls}">${badge.text}</span>
   `;
+}
+
+function openDetailModal(item) {
+  activeOpportunity = item;
+  renderModalBadges(item);
   document.getElementById("modalTitle").textContent = item.title;
   document.getElementById("modalOrg").textContent = item.organizer;
   document.getElementById("modalSummary").textContent = item.summary;
@@ -321,6 +345,7 @@ function openDetailModal(item) {
 }
 
 function closeDetailModal() {
+  activeOpportunity = null;
   detailModal.classList.add("hidden");
 }
 
@@ -388,8 +413,7 @@ cardsGrid.addEventListener("click", (e) => {
   if (saveBtn) {
     e.stopPropagation();
     const id = saveBtn.dataset.saveId;
-    if (savedIds.has(id)) savedIds.delete(id);
-    else savedIds.add(id);
+    toggleSaved(id);
     render();
     return;
   }
@@ -419,8 +443,7 @@ detailModal.addEventListener("click", (e) => { if (e.target === detailModal) clo
 document.getElementById("modalIcsBtn").addEventListener("click", () => { if (activeOpportunity) downloadICS(activeOpportunity); });
 document.getElementById("modalSaveBtn").addEventListener("click", () => {
   if (!activeOpportunity) return;
-  if (savedIds.has(activeOpportunity.id)) savedIds.delete(activeOpportunity.id);
-  else savedIds.add(activeOpportunity.id);
+  toggleSaved(activeOpportunity.id);
   document.getElementById("modalSaveBtn").textContent = savedIds.has(activeOpportunity.id) ? "已收藏 🔖" : "收藏";
   render();
 });
@@ -447,7 +470,7 @@ document.getElementById("tagOptions").addEventListener("click", (e) => {
 
 document.getElementById("savePrefsBtn").addEventListener("click", () => {
   prefs = draftPrefs;
-  localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+  saveSetting(STORAGE_PREFS, prefs);
   closePrefsModal();
   render();
 });
@@ -455,7 +478,7 @@ document.getElementById("savePrefsBtn").addEventListener("click", () => {
 document.getElementById("clearPrefsBtn").addEventListener("click", () => {
   draftPrefs = { year: "", tags: [] };
   prefs = { year: "", tags: [] };
-  localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+  saveSetting(STORAGE_PREFS, prefs);
   syncPrefsUI();
   render();
 });

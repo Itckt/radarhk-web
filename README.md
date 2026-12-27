@@ -6,10 +6,16 @@
 - `index.html` — 主頁面
 - `styles.css` — 介面樣式
 - `app.js` — 搜尋、分類、個人化配對排序、收藏與 `.ics` 日曆匯出邏輯
-- `data/opportunities.json` — 機會清單資料庫（新增或更新項目只需編輯此檔）
+- `opportunities.json` — 機會清單資料庫（新增或更新項目只需編輯此檔）
 - `CNAME` — 綁定自訂網域 `radarhk.app`
 
+## 截止日期與測試
+
+- 倒數按香港曆日計算，跨日後會自動更新。實際截止時間及時區請以主辦方公告為準。
+- deadlines.js 會將截止日匯出為一日全天活動，並保留截止備註。院校自訂日期（campus）及大學提名日期（nomination）不提供通用學生提醒。
+- 在專案根目錄執行 node --test 即可測試日期與日曆匯出，毋須安裝套件。
+
 ## 更新資料流程
-1. 編輯 `data/opportunities.json` 新增或更新項目，並更新 `lastUpdated`。
-2. `git add data/opportunities.json && git commit -m "Update opportunities" && git push`
+1. 編輯 `opportunities.json` 新增或更新項目，並更新 `lastUpdated`。
+2. `git add opportunities.json && git commit -m "Update opportunities" && git push`
 3. GitHub Pages 會自動於約 30 秒內更新 `https://radarhk.app`（香港 IP 免 VPN 即可正常存取）。

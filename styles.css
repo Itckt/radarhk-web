@@ -324,7 +324,7 @@ body {
 /* Cards */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -491,6 +491,13 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .cal-date-box {
@@ -662,12 +669,34 @@ body {
 @media (max-width: 680px) {
   .nav-inner {
     flex-wrap: wrap;
-    padding: 10px 0;
+    padding: 10px 12px;
+  }
+  .nav-tab {
+    padding: 10px 5px;
+    font-size: 0.875rem;
   }
   .nav-tabs {
+    gap: 2px;
     order: 3;
     width: 100%;
     justify-content: space-between;
+  }
+  .card, .calendar-item, .modal-card {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+  .modal-badges, #prefsTitle {
+    padding-right: 40px;
+  }
+  .calendar-item-left {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .calendar-actions .btn-secondary, .calendar-actions .btn-outline {
+    padding: 10px 12px;
+  }
+  .card-footer {
+    flex-wrap: wrap;
   }
   .hero {
     padding: 26px 20px 36px;
