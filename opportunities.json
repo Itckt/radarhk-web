@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27",
+  "lastUpdated": "2026-12-28",
   "opportunities": [
     {
       "id": "hkrrls-ip-creation-2027",
@@ -7,13 +7,19 @@
       "category": "比賽",
       "organizer": "香港書刊版權授權協會（HKRRLS）",
       "deadline": "2027-01-15",
-      "deadlineNote": "2027 年 1 月 15 日（星期五）截止網上報名及提交作品連結（4 月下旬通知得獎者，6 月舉行頒獎禮）",
+      "deadlineNote": "網上報名時一併提交作品連結及不多於 100 字嘅作品介紹，每人只限一件作品。",
       "summary": "主題「智用AI拓新思 知識產權護創意」：製作不超過 3 分鐘原創動畫或微電影（16:9、1080P、須附英文字幕），並公開發佈至指定社交平台加 #hkrrls 標籤，推廣負責任使用 AI 同尊重知識產權。",
       "eligibility": "本地大專生及中四至中六學生，不限學系（個人或最多 4 人組隊參賽）。",
       "benefit": "金獎 HK$5,000、銀獎 HK$4,000、銅獎 HK$3,000、優異獎 HK$1,000 數碼產品現金禮券；另設「智用AI尊重知識產權特別獎」HK$6,000 及香港—新加坡跨地域特別獎（金獎 HK$6,000）；每位參賽者均可獲參與證書。",
       "tags": ["AI", "創作", "短片"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://hkrrls-award.hk/high_school_and_college_groups.asp"
+      "url": "https://hkrrls-award.hk/high_school_and_college_groups.asp",
+      "verifiedOn": "2026-12-28",
+      "sourceNote": "如主辦方網頁未能開啟，可先查閱院校通告，搜尋 HKRRLS。報名前請核對最新提交規則。",
+      "extraSource": {
+        "label": "UOW College Hong Kong 院校通告（後備）",
+        "url": "https://www.uowchk.edu.hk/current-students/student-services/the-student-centre/external-opportunities/#tab-136555"
+      }
     },
     {
       "id": "hk-flower-show-drawing-2027",
@@ -21,13 +27,15 @@
       "category": "比賽",
       "organizer": "康樂及文化事務署",
       "deadline": "2027-01-22",
-      "deadlineNote": "大專生可自行網上報名，超額按報名先後分配名額",
+      "deadlineNote": "大專生可自行網上報名。超額按報名先後分配名額，主辦方將於 2 月 17 日或之前通知結果。",
       "summary": "3 月 12 日上午 9 時至中午 12 時，喺維園即場畫低花展嘅花卉或園林景點。畫法不限，大會提供畫紙，記得自備畫具。",
       "eligibility": "本地全日制大專生，可自行網上報名，毋須學校代辦。",
       "benefit": "免費參賽。大專組冠軍可獲獎座、獎狀及 HK$1,200 書券。",
       "tags": ["繪畫", "藝術", "設計"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hkflowershow.hk/tc/hkfs/2027/drawing.html"
+      "url": "https://www.hkflowershow.hk/tc/hkfs/2027/drawing.html",
+      "verifiedOn": "2026-12-28",
+      "opensOn": "2026-12-16"
     },
     {
       "id": "sc-markets-intern-hk-2027",
@@ -35,13 +43,14 @@
       "category": "實習",
       "organizer": "渣打銀行（Standard Chartered）",
       "deadline": "2027-01-31",
-      "deadlineNote": "招聘公告列明嘅截止日，職位編號 61046",
+      "deadlineNote": "招聘公告嘅刊登截止日（職位編號 61046）。遞交前確認職位仍接受申請。",
       "summary": "2027 年 6 月喺中環開始，為期 10 星期。按評核結果配對兩個業務範疇，例如交易、銷售或研究。渣打規定每 6 個月只可提交一次申請。",
       "eligibility": "不限學科，須就讀畢業前一年（倒數第二年），可於 2027 年 6 月實習，並於 2028 年 7 月開始全職工作。",
       "benefit": "參與金融市場實務項目，接受專業培訓同導師指導。",
       "tags": ["商業", "金融", "實習"],
       "years": [],
-      "url": "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB/"
+      "url": "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB/",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "hk-ai-challenge-2027",
@@ -49,13 +58,16 @@
       "category": "比賽",
       "organizer": "Workclub · Superbash（總決賽於 HKSTP 科學園舉行）",
       "deadline": "2027-02-28",
-      "deadlineNote": "2 月 1 日開放報名；2 月 28 日 23:59 HKT 截止首輪 1 頁 PDF 提案（3/21 次輪影片及 Deck；4/17 HKSTP 總決賽）",
+      "deadlineNote": "首輪交一頁 PDF 提案。3 月 21 日交次輪影片、簡報及照片，4 月 17 日舉行決賽。",
       "summary": "主題「The Future of Work」：毋須寫程式經驗、不限學科背景，1–3 人組隊（可個人參賽）。挑選學生、求職者、員工或僱主面對嘅真實問題，設計易用 AI 方案；十強於 HKSTP 科學園現場 Pitch 及 Demo。",
       "eligibility": "不限背景及學科，毋須寫程式經驗（1–3 人組隊，可個人參賽）",
       "benefit": "冠亞季軍獎盃＋Workclub 2027 實習終面快速通道（Fast-track to final interview）",
       "tags": ["AI", "科技", "商業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://hac-2027.com"
+      "url": "https://www.hac-2027.com/",
+      "verifiedOn": "2026-12-28",
+      "opensOn": "2027-02-01",
+      "deadlineTime": "23:59"
     },
     {
       "id": "hkbu-university-literary-award-2027",
@@ -63,13 +75,14 @@
       "category": "比賽",
       "organizer": "香港浸會大學語文中心",
       "deadline": "2027-02-03",
-      "deadlineNote": "2027 年 2 月 3 日（星期三）截稿",
+      "deadlineNote": "只收網上投稿。作品須交 Word 同 PDF 兩個版本，另附在學或畢業證明。",
       "summary": "全港大專生指標性中文文學創作獎，設小說（不超 7,000 字）、散文（不超 4,000 字）及新詩（不超 150 行）三組，均須個人原創中文作品。",
-      "eligibility": "香港大學／大專院校在校生（含副學士及專上學院）、全職／兼職研究生或離校未滿 3 年畢業生（個人參賽）",
+      "eligibility": "本港大專院校在校生（包括副學士）、全職或兼職研究生，或離校未滿 3 年嘅大專畢業生。交換生須於 2026/27 學年在港就讀。",
       "benefit": "各組別冠軍 HK$8,000、亞軍 HK$5,000、季軍 HK$4,000、優異獎 HK$1,000（連獎狀／獎盃）＋嘉許獎",
       "tags": ["寫作", "文學"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://lc.hkbu.edu.hk"
+      "url": "https://lc.hkbu.edu.hk/main/lcchi/uni/",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "hsbc-global-scholarship-2027",
@@ -78,51 +91,96 @@
       "organizer": "滙豐銀行慈善基金（The Hongkong Bank Foundation）及本地參與大學",
       "deadline": null,
       "deadlineType": "campus",
-      "deadlineNote": "學生申請按院校截止。請查閱所屬院校的最新公告，其他院校的日期未必適用。",
+      "deadlineNote": "只列部分院校。另請核對所屬院校嘅交流計劃期限。",
       "campusExamples": [
         {
-          "label": "THEi：2027 年 1 月 8 日下午 6 時（香港時間）截止申請。",
-          "url": "https://thei.edu.hk/application-for-the-hsbc-global-scholarship-2027-28/"
+          "label": "THEi",
+          "deadline": "2027-01-08",
+          "deadlineTime": "18:00",
+          "detail": "2026/27 第一學期建議 cGPA 3.7、班別或學系首 3% 或同等成績。須有經濟需要。",
+          "url": "https://thei.edu.hk/application-for-the-hsbc-global-scholarship-2027-28/",
+          "verifiedOn": "2026-12-28"
         },
         {
-          "label": "浸大：2027 年 1 月 8 日下午 6 時（香港時間）截止申請。",
-          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/HSBC-Global-Scholarship-2027-28.html"
+          "label": "浸大（HKBU）",
+          "deadline": "2027-01-08",
+          "deadlineTime": "18:00",
+          "detail": "截至 2025/26 第二學期 cGPA 須達 3.40。直接向滙豐申請，毋須院校提名。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/HSBC-Global-Scholarship-2027-28.html",
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "label": "中大（CUHK）",
+          "deadline": "2027-01-08",
+          "deadlineTime": "18:00",
+          "detail": "2025/26 學年建議 cGPA 3.7、班別或學系首 3% 或同等成績。海外組須提供有效英語成績。公告為 PDF。",
+          "url": "https://admission.cuhk.edu.hk/wp-content/uploads/2026/10/poster-hkb-2728.pdf",
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "label": "理大（PolyU）",
+          "deadline": "2027-01-08",
+          "deadlineTime": "18:00",
+          "detail": "截至 2026/27 第一學期 cGPA 須達 3.70 或課程首 3%。直接向滙豐申請。",
+          "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/scholarships/application/admin-by-outside-organisations/?sc_lang=en",
+          "verifiedOn": "2026-12-28"
         }
       ],
       "summary": "原「滙豐海外獎學金」升級版，資助本地非應屆本科生到海外或中國內地交流一學期或一學年。全球組最高資助 HK$300,000（涵蓋學費、機票、住宿及部分生活費），內地組定額 HK$25,000；需完成最少 16 小時社區服務。",
-      "eligibility": "香港永久性居民、本地參與大學全日制非應屆本科生（建議 cGPA ≥ 3.7；海外組須達 IELTS ≥ 6.5 或 TOEFL ≥ 90，並具經濟需要）",
+      "eligibility": "參與院校嘅全日制非應屆本科生，須有香港永久居留權。各校嘅成績門檻、計算學期及財政需要證明有別。海外組另設英語要求。",
       "benefit": "海外組最高 HK$300,000（機票、學費及食宿）／內地組 HK$25,000",
       "tags": ["海外交流", "獎學金", "社會服務"],
-      "years": ["Year 1", "Year 2", "Year 3"],
-      "url": "https://www.hongkongbankfoundation.org.hk"
+      "years": [],
+      "url": "https://www.hongkongbankfoundation.org.hk/zh-hk/nurturing-tomorrows-leaders/hsbc-scholarships",
+      "verifiedOn": "2026-12-28",
+      "sourceNote": "基金會網頁介紹計劃，具體要求同申請辦法請睇上面嘅院校公告。"
     },
     {
       "id": "hsbc-hk-scholarship-2027",
       "title": "滙豐香港獎學金 2026/27（HSBC Hong Kong Scholarship）",
       "category": "獎學金",
       "organizer": "滙豐銀行慈善基金（The Hongkong Bank Foundation）及本地參與大學",
-      "deadline": "2027-01-21",
-      "deadlineNote": "各大學校內截止日期多為 1 月中下旬（請查閱所屬大學學生事務處公告）",
+      "deadline": null,
+      "deadlineType": "campus",
+      "deadlineNote": "由參與院校提名。學生須向所屬院校查詢校內截止日期及申請程序。",
+      "campusExamples": [
+        {
+          "label": "浸大（HKBU）",
+          "deadline": "2027-01-28",
+          "deadlineTime": "23:59",
+          "detail": "截至 2026/27 第一學期 cGPA 須達 3.40，未曾獲此獎學金。申請表、已簽署嘅教員推薦信同證明文件要合併成一份 PDF。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/HSBC-Hong-Kong-Scholarship-2026-27.html",
+          "verifiedOn": "2026-12-28"
+        }
+      ],
       "summary": "表揚學業成績優秀、積極參與課外活動及社區服務、同時具經濟需要嘅本地全日制本科生，不限學系。得獎者需於下學年完成最少 16 小時義工／社區服務。",
-      "eligibility": "本地全日制本科生，不限學系（cGPA ≥ 3.40、具經濟需要、未曾獲此獎學金）",
+      "eligibility": "參與院校嘅本地全日制本科生，須有經濟需要。提名資格同所需文件請向所屬院校確認。",
       "benefit": "每位得獎者 HK$50,000 獎學金",
       "tags": ["獎學金", "社會服務"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hongkongbankfoundation.org.hk"
+      "url": "https://www.hongkongbankfoundation.org.hk/zh-hk/nurturing-tomorrows-leaders/hsbc-scholarships",
+      "verifiedOn": "2026-12-28",
+      "sourceNote": "基金會網頁概述計劃。已列嘅申請日期只適用於浸大。"
     },
     {
       "id": "hult-prize-2027",
       "title": "Hult Prize 2027（霍特獎 · 主題：Unlimited）",
       "category": "比賽",
       "organizer": "Hult Prize Foundation（本地大學校內分站／全球公開組）",
-      "deadline": "2027-02-28",
-      "deadlineNote": "2027 年 2 月 28 日 23:59 GMT 截止（全球公開組／Stage 1；各大學校內賽截止日或較早，請查閱所屬大學創業中心公告）",
+      "deadline": "2027-03-01",
+      "deadlineNote": "全球資格賽原定 2027 年 2 月 28 日 23:59 GMT，即香港 3 月 1 日 07:59。校內賽可能較早截止。",
       "summary": "今年主題為「Unlimited」：組隊提出具營利模式、財政可持續且對齊最少一項聯合國 SDGs 嘅社會企業方案（純慈善或無收入模式不適用），晉級全球賽爭奪種子基金。",
-      "eligibility": "大學本科生、碩士生或博士生（2–4 人組隊；須於 2027 年 2 月 28 日前滿 18 歲）",
+      "eligibility": "就讀大學或學院學位課程，2 至 4 人組隊。按 2027 年報名頁，全體隊員須最遲於 2027 年 2 月 28 日滿 18 歲。",
       "benefit": "全球冠軍最高 US$1,000,000 種子基金",
       "tags": ["創業", "ESG", "商業", "海外交流"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hultprize.org"
+      "url": "https://ask.hultprize.org/getting-started-with-your-application/completing-your-application",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "07:59",
+      "extraSource": {
+        "label": "2027 年報名資格",
+        "url": "https://www.hultprize.org/en/register"
+      }
     },
     {
       "id": "alphasights-asia-case-comp-2027",
@@ -136,7 +194,8 @@
       "benefit": "冠軍 HK$8,000 現金獎＋Client Service Associate 快速面試通道＋決賽隊伍香港辦公室簡報機會",
       "tags": ["商業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.alphasights.com/careers"
+      "url": "https://www.alphasights.com/job/alphasights-asia-case-competition-2027/",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "gs1-iot-data-hackathon-2027",
@@ -150,7 +209,8 @@
       "benefit": "學生組冠軍 HK$5,000＋直通數碼港創意微型基金（CCMF）HK$100,000 資助機會；亞軍 HK$3,000、季軍 HK$2,000、最佳 ESG 獎 HK$2,000＋實習及導師配對",
       "tags": ["科技", "ESG", "商業", "創業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.gs1hk.org/iotdatahackathon"
+      "url": "https://www.gs1hk.org/iotdatahackathon",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "cityuhk-business-case-comp-2027",
@@ -158,13 +218,15 @@
       "category": "比賽",
       "organizer": "香港城市大學商學院及市場營銷學系 · Sony Corporation of Hong Kong",
       "deadline": "2026-12-28",
-      "deadlineNote": "12 月 28 日截止報名（2027 年 1 月 4–8 日作賽）",
+      "deadlineNote": "報名截止，主辦方每星期確認隊伍。1 月 5 日晚上 11 時 59 分係初賽交簡報嘅限期。",
       "summary": "與 Sony 合作真實商業個案，開放予全港教資會資助大學任何學系本科生。1 月 4 日開賽及發放個案，初賽限時 36 小時提交方案，晉級隊伍於 1 月 8 日參與準決賽、總決賽簡報、Q&A 及頒獎晚宴。",
-      "eligibility": "全港教資會（UGC）資助大學全日制本科生，不限學系（剛好 4 人同校組隊；交換生及訪問生除外）",
+      "eligibility": "香港教資會資助大學本科生，不限學系。須由同一所大學 4 名本科生組隊。",
       "benefit": "冠軍 HK$10,000、亞軍 HK$6,000、季軍 HK$4,000、優異獎 HK$2,000（每隊 Sony 禮券）＋六強個人證書",
       "tags": ["商業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.cb.cityu.edu.hk/student-life/cityuhk-business-case-competition-2027"
+      "url": "https://www.cb.cityu.edu.hk/student-life/activities/case-competitions/cityuhk-business-case-competition-2027",
+      "verifiedOn": "2026-12-28",
+      "sourceNote": "公告未另列交換生或訪問生安排，如適用請先向主辦方確認。"
     },
     {
       "id": "plk-inno-makethon-2026",
@@ -172,41 +234,56 @@
       "category": "比賽",
       "organizer": "保良局 · 香港科技大學創業中心",
       "deadline": "2026-12-30",
-      "deadlineNote": "100 個名額，先到先得",
-      "summary": "2–5 人一隊，限香港大專生參加。運用 AI 設計創新方案解決環保或社區問題，勝出隊伍可申請最多 HK$30,000 種子基金。",
-      "eligibility": "香港全日制大專生（2–5 人組隊）",
+      "deadlineNote": "100 個名額，先到先得。請先確認可全程出席 2027 年 1 月 8 至 10 日嘅活動。",
+      "summary": "以 AI 回應環保或社區問題，免費參加。勝出隊伍可申請最多 HK$30,000 種子基金。",
+      "eligibility": "大專生，須由 2 至 5 人組隊。",
       "benefit": "勝出隊伍可申請最多 HK$30,000 種子基金",
       "tags": ["AI", "ESG", "創業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://ec.hkust.edu.hk/events/po-leung-kuk-inno-makethon"
+      "url": "https://ec.hkust.edu.hk/events/po-leung-kuk-inno-makethon",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "23:59"
     },
     {
       "id": "hk-techathon-plus-2027",
-      "title": "Hong Kong Techathon+ 2027（第 11 屆）",
+      "title": "Hong Kong Techathon+ 2027（本地參加者及團隊）",
       "category": "比賽",
       "organizer": "香港科技園公司（HKSTP）及 15 間本地大專院校",
       "deadline": "2027-01-11",
-      "deadlineNote": "組隊及 Pitch Deck 截止（23:59）",
-      "summary": "全港最大型跨校創科馬拉松，組隊設計 AI、智慧城市、可持續發展等科技方案，接觸業界導師及創投網絡。",
-      "eligibility": "本地及海外大專院校學生及畢業生",
+      "deadlineNote": "本地團隊須完成組隊同提交 10 至 20 頁簡報。其他地區參加者應查閱各自嘅安排。",
+      "summary": "每隊 2 至 6 人，可跨共同主辦院校。用人工智能解決健康、可持續發展、數碼經濟或先進製造問題。",
+      "eligibility": "學生組核心成員須為共同主辦院校嘅全日制本科生，亦歡迎職訓局高級文憑學生。公開組接受共同主辦院校學生及校友。兩組項目資助限制不同。",
       "benefit": "豐厚獎金、HKSTP 培育計劃面試機會及業界指導",
       "tags": ["AI", "創業", "科技"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hktechathon.com"
+      "url": "https://www.hktechathon.com/zh-hk/site/join",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "23:59",
+      "extraSource": {
+        "label": "活動介紹及主辦院校",
+        "url": "https://www.hktechathon.com/en"
+      }
     },
     {
       "id": "hkystic-2027",
-      "title": "香港青少年科技創新大賽 2027（HKYSTIC）",
+      "recommend": false,
+      "title": "香港青少年科技創新大賽 2027（HKYSTIC · 中小學組）",
       "category": "比賽",
       "organizer": "香港新一代文化協會",
       "deadline": "2027-01-15",
-      "deadlineNote": "網上報名截止（作品提交：1 月 22 日）",
-      "summary": "全港具代表性嘅 STEM 及科研創新比賽，涵蓋工程、電腦科學、生命科學及環保科技等範疇。",
-      "eligibility": "香港全日制大專生及中學生（設大專組別）",
-      "benefit": "獎項認證及代表香港參與全國／國際科研比賽機會",
+      "deadlineNote": "網上報名截止，另須於 1 月 22 日或之前交件。",
+      "summary": "主辦方列出中小學生、教師及學校組別，未列大專生組別。比賽涵蓋科學研究、發明及科學幻想畫等項目。",
+      "eligibility": "中小學生、教師及學校，詳見各組別規定。",
+      "benefit": "獎盃、獎狀及電子參賽證書",
       "tags": ["科技", "STEM", "科研"],
-      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://stic.newgen.org.hk"
+      "years": [],
+      "url": "https://stic.newgen.org.hk",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "23:59",
+      "extraSource": {
+        "label": "主辦方參賽組別",
+        "url": "https://stic.newgen.org.hk/關於大賽/參賽項目/"
+      }
     },
     {
       "id": "inno-tech-scholarship-2027",
@@ -216,22 +293,37 @@
       "deadline": "2027-02-05",
       "deadlineNote": "學生申請期限由各院校自訂，請盡早向所屬院校學生事務處查詢。",
       "summary": "最高資助 HK$150,000，涵蓋海外／內地大學或機構交流、業界領袖導師配對、社區服務計劃及可選本地實習。",
-      "eligibility": "香港永久性居民、本地資助大學全日制非應屆本科生（建議 cGPA ≥ 3.0，不限科系）",
+      "eligibility": "本地受資助大學全日制非應屆本科生，須有香港永久居留權、符合英語要求並有意投身創科。各校嘅成績及甄選條件有別。",
       "benefit": "最高 HK$150,000 資助＋海外交流＋導師配對",
       "tags": ["創科", "海外交流", "社會服務"],
-      "years": ["Year 1", "Year 2", "Year 3"],
+      "years": [],
       "url": "https://innotechscholarship.hkfyg.org.hk/en/application-2-2-2/application-form-and-selection-procedures/",
       "deadlineType": "nomination",
       "campusExamples": [
         {
-          "label": "理大：2027 年 1 月 8 日或院系指定日期，以較早者為準。須聯絡學系獎學金聯絡人。",
-          "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/scholarships/application/admin-by-sao/?sc_lang=en"
+          "label": "中大（CUHK）",
+          "deadline": "2026-12-28",
+          "detail": "建議 cGPA 3.0 或以上，未有 cGPA 嘅一年級生亦會獲考慮。網上申請後，另經 CUWebForm 交短片同履歷。公告為 PDF。",
+          "url": "https://admission.cuhk.edu.hk/wp-content/uploads/2026/11/inno-2027-poster.pdf",
+          "verifiedOn": "2026-12-28"
         },
         {
-          "label": "浸大：2027 年 1 月 18 日截止申請。",
-          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/Innovation-and-Technology-Scholarship-2026-27.html"
+          "label": "理大（PolyU）",
+          "deadline": "2027-01-08",
+          "contactBy": true,
+          "detail": "須有 cGPA 3.0 或以上。只接受院系提名，請聯絡學系獎學金聯絡人，唔接受直接申請。",
+          "url": "https://www.polyu.edu.hk/sao/student-resources-and-support-section/scholarships/application/admin-by-sao/?sc_lang=en",
+          "verifiedOn": "2026-12-28"
+        },
+        {
+          "label": "浸大（HKBU）",
+          "deadline": "2027-01-18",
+          "detail": "建議 cGPA 3.0 或以上，須符合英語要求。請按浸大公告提交網上申請，送出前先保留副本。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/Innovation-and-Technology-Scholarship-2026-27.html",
+          "verifiedOn": "2026-12-28"
         }
-      ]
+      ],
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "hkstp-summer-internship-2027",
@@ -239,55 +331,68 @@
       "category": "實習",
       "organizer": "香港科技園公司（HKSTP）",
       "deadline": "2027-02-14",
-      "deadlineNote": "中午 12:00（HKT）截止",
+      "deadlineNote": "香港時間中午截止。實習期由 7 月初至 8 月底。",
       "summary": "為期 8 星期全職暑期實習，涵蓋 AI、綠色科技、生物醫藥、業務發展等範疇，深入香港最大創科生態圈。",
-      "eligibility": "本地或海外大學全日制本科生／研究生",
-      "benefit": "8 星期有薪全職實習＋創科園區人脈及培訓",
+      "eligibility": "本科或研究生，不限學科，須可在港工作、全職參與整個計劃及具備良好英語讀寫和口語能力。",
+      "benefit": "約 8 星期全職實習、項目經驗及交流機會，薪酬詳情請向招聘方確認。",
       "tags": ["AI", "科技", "商業"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hkstp.org"
+      "url": "https://www.hkstp.org/en/talent/early-career-and-internship/hkstp-internship-programme",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "12:00",
+      "sourceNote": "計劃頁列明須精通中英文，2027 職位頁就將中文列為優勢。請向招聘方確認語言要求。",
+      "extraSource": {
+        "label": "科技園 2027 職位要求",
+        "url": "https://careers.hkstp.org/job-invite/1957/"
+      }
     },
     {
       "id": "hkie-scholarship-2026-27",
       "title": "香港工程師學會獎學金 2026/27（The HKIE Scholarship）",
       "category": "獎學金",
       "organizer": "香港工程師學會（HKIE）",
-      "deadline": "2027-02-28",
-      "deadlineNote": "須經所屬大學工程學院提名，請留意校內截止日期",
+      "deadline": "2026-09-30",
+      "deadlineType": "nomination",
+      "deadlineNote": "只接受大學工程學院院長或學系主任提名，每所大學最多提名 4 人。校內甄選時間由所屬院系安排。",
+      "campusExamples": [],
       "summary": "表揚學業成績優秀及具領導潛能嘅本地工程學系本科生，推動工程界新血發展。",
-      "eligibility": "本地認可工程學士課程全日制二年級本科生",
-      "benefit": "總額 HK$80,000 獎學金",
+      "eligibility": "本地 HKIE 認可工程課程全日制二年級本科生，須為學會學生會員或正在申請入會，並符合學業及領導能力等要求。",
+      "benefit": "合共 HK$80,000，分 4 期發放，續領須符合成績及參與活動等要求。",
       "tags": ["科技", "工程"],
       "years": ["Year 2"],
-      "url": "https://www.hkie.org.hk"
+      "url": "https://hkie.org.hk/membership/hkie-awards/the-hkie-scholarship-2026-2027/",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "hkpc-summer-innotalent-2027",
       "title": "Summer InnoTalent 2027",
       "category": "實習",
       "organizer": "香港生產力促進局（HKPC）",
-      "deadline": "2027-03-31",
-      "deadlineNote": "滾動審核，建議盡早遞交",
+      "deadline": null,
+      "deadlineNote": "招聘頁只列 2027 年 3 月底，未列確實日期。額滿可能提早停止招聘，建議盡早查詢。",
       "summary": "參加為期 9 星期嘅暑期實習，親身參與人工智能、機械人技術、智慧製造同企業數碼轉型項目。",
-      "eligibility": "大學本科生及研究生（科技、工程、商業及設計等相關學科）",
-      "benefit": "9 星期有薪暑期實習＋專題項目經驗",
+      "eligibility": "一年級或以上全日制本科生或研究生。本地、內地及海外各學科學生均可申請，個別部門另有學科要求。",
+      "benefit": "9 星期實習、專題項目、工作坊及業界參觀，薪酬請向招聘方確認。",
       "tags": ["AI", "科技", "數碼轉型"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hkpc.org"
+      "url": "https://careers.hkpc.org/job/Summer-Intern/1366730466/",
+      "verifiedOn": "2026-12-28",
+      "deadlineType": "unknown"
     },
     {
       "id": "cyberport-ccmf-youth-2027",
-      "title": "數碼港創意微型基金（CCMF）香港青年組",
+      "title": "數碼港創意微型基金（CCMF）香港計劃 · 2027 年 2 月批次",
       "category": "創業",
       "organizer": "數碼港（Cyberport）",
-      "deadline": "2027-04-30",
-      "deadlineNote": "按季度分批截止，請以官網最新批次為準",
+      "deadline": "2026-12-01",
+      "deadlineNote": "只適用於 2027 年 2 月批次。其後批次請查閱數碼港最新時間表。",
       "summary": "資助具創意嘅數碼科技初創點子，協助大專生及青年團隊喺 6 個月內開發原型（Prototype）並驗證市場。",
-      "eligibility": "18–30 歲香港居民（個人或團隊申請）",
-      "benefit": "HK$100,000 種子基金（免股權）",
+      "eligibility": "截止申請時年滿 18 歲。個人申請的主要申請人須持有香港身份證，公司申請須於入選時為香港註冊成立的有限公司。",
+      "benefit": "最高 HK$100,000，按項目進度分階段發放。",
       "tags": ["創業", "AI", "科技"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.cyberport.hk"
+      "url": "https://www.cyberport.hk/entrepreneurship/hong_kong_programme/",
+      "verifiedOn": "2026-12-28"
     },
     {
       "id": "ydc-dare-to-change-2027",
@@ -295,28 +400,40 @@
       "category": "創業",
       "organizer": "青年企業家發展局（YDC）",
       "deadline": "2027-01-29",
-      "deadlineNote": "下午 5:00 截止網上報名",
-      "summary": "香港大專生指標性創業比賽，設總值逾 HK$100,000 創業基金及一對一業界導師指導（Meet Your Mentor），優秀隊伍更有機會獲推薦參與 HKSTP IDEATION 計劃。",
-      "eligibility": "香港大專院校全日制學生及近年大專畢業生",
-      "benefit": "總值逾 HK$100,000 創業基金＋一對一導師指導＋HKSTP IDEATION 推薦機會",
+      "deadlineNote": "網上報名截止。初賽簡報另設提交期限，請查閱比賽時間表。",
+      "summary": "以 6 分鐘向業界評審介紹創業計劃。須於報名後另行提交創業計劃簡報，決賽隊伍可獲創業資助及一對一指導。",
+      "eligibility": "香港大專院校全日制學生及 2026 年度香港全日制大專課程畢業生。",
+      "benefit": "參賽證書，決賽隊伍另有創業資助及導師指導，得獎者有機會獲免租辦公室。",
       "tags": ["創業", "商業", "創科"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.ydc.org.hk"
+      "url": "https://daretochange.ydc.org.hk/tc/competition_details.aspx",
+      "verifiedOn": "2026-12-28",
+      "deadlineTime": "17:00"
     },
     {
       "id": "asean-internship-2027",
       "title": "東盟實習計劃 2027（ASEAN Internship Scheme）",
       "category": "實習",
       "organizer": "香港特區政府駐東盟經貿辦（HKETO）及本地參與大專院校",
-      "deadline": "2027-01-05",
-      "deadlineNote": "各大學校內截止日期不同（部分院校為 1 月 5 日），請查閱所屬大學就業中心公告",
+      "deadline": null,
+      "deadlineType": "campus",
+      "deadlineNote": "請向所屬院校學生事務處或就業中心申請，校內日期及甄選要求因校而異。",
+      "campusExamples": [
+        {
+          "label": "理大（PolyU）",
+          "deadline": "2027-01-10",
+          "detail": "請按理大 Global Engagement Office 嘅 ASEAN Internship Scheme 指引電郵提交申請。個別職位另有要求。",
+          "url": "https://www.polyu.edu.hk/geo/exchange-and-study-abroad/work-integrated-education/international-wie/?sc_lang=en",
+          "verifiedOn": "2026-12-28"
+        }
+      ],
       "summary": "暑假前往東盟地區（如新加坡、曼谷、雅加達等）企業及機構實習，累積海外職場經驗並拓展區域人脈。",
-      "eligibility": "本地參與大專院校全日制學生",
+      "eligibility": "參與院校的本地全日制本科生。全日制研究生及非本地全日制本科生則視乎院校、實習機構及當地入境規定。",
       "benefit": "暑期東盟海外實習機會＋大學／機構支援",
       "tags": ["海外交流", "商業", "實習"],
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
-      "url": "https://www.hketosin.gov.hk"
+      "url": "https://www.hketosin.gov.hk/internship.php",
+      "verifiedOn": "2026-12-28"
     }
   ]
 }
-
