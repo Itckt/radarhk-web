@@ -44,6 +44,24 @@
       "terms": ["交換生", "2026/27", "在港就讀"]
     },
     {
+      "id": "hkjc-compassionate-leader-2026-27",
+      "url": "https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Compassionate-Leader-Scholarship/",
+      "verifiedOn": "2026-12-28",
+      "kind": "by-school",
+      "deadline": null,
+      "terms": ["八間教資會資助大學", "香港演藝學院", "本地一年級生", "首個學士學位"],
+      "years": ["Year 1"]
+    },
+    {
+      "id": "hkjc-compassionate-leader-2026-27",
+      "campus": "浸大（HKBU）",
+      "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/The-Hong-Kong-Jockey-Club-Compassionate-Leader-Scholarship-2026-27.html",
+      "verifiedOn": "2026-12-28",
+      "kind": "campus",
+      "deadline": "2027-01-18T23:59+08:00",
+      "terms": ["全日制本地一年級生", "2026/27 第一學期", "cGPA 3.5 或以上", "禁用生成式 AI"]
+    },
+    {
       "id": "hsbc-global-scholarship-2027",
       "url": "https://www.hongkongbankfoundation.org.hk/zh-hk/nurturing-tomorrows-leaders/hsbc-scholarships",
       "verifiedOn": "2026-12-28",

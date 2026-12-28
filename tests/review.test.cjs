@@ -36,8 +36,8 @@ test("the real review command checks all public notices from outside the site di
   const files = [live, require.resolve("../scripts/notice-evidence.json")];
   const before = files.map(f => [fs.readFileSync(f), fs.statSync(f).mtimeMs]);
   const result = report();
-  assert.deepEqual(result.evidence, { supplied: 30, matched: 30, conflicts: 0, missing: 0, unused: 0 });
-  assert.equal(result.draftCount, 21);
+  assert.deepEqual(result.evidence, { supplied: 32, matched: 32, conflicts: 0, missing: 0, unused: 0 });
+  assert.equal(result.draftCount, 22);
   assert.deepEqual(result.changes, []);
   assert.deepEqual(result.issues, []);
   assert.equal(result.dates.closed.length, 3);
@@ -51,7 +51,7 @@ test("the real review command checks all public notices from outside the site di
     const restricted = run(["--review", "--at", at], "", "UTC",
       ["--permission", "--allow-fs-read=" + path.dirname(live)]);
     assert.equal(restricted.status, 0, restricted.stderr);
-    assert.match(restricted.stdout, /所查欄位相符 30/);
+    assert.match(restricted.stdout, /所查欄位相符 32/);
   }
   assert.deepEqual(files.map(f => [fs.readFileSync(f), fs.statSync(f).mtimeMs]), before);
 });
@@ -114,7 +114,7 @@ test("the listed cutoff minute expires four schools but a date-only contact day 
   assert.ok(end.today.some(v => /PolyU.*最遲聯絡日.*未列時刻/.test(v)));
   assert.ok(!end.closed.some(v => /HKBU.*01-18/.test(v)));
   assert.ok(report(null, 0, "2027-01-09T00:00").dates.closed.some(v => /PolyU.*最遲聯絡日/.test(v)));
-  assert.equal(report(null, 0, "2027-01-27T00:00").dates.stale.length, 30);
+  assert.equal(report(null, 0, "2027-01-27T00:00").dates.stale.length, 32);
 });
 
 test("replacing a contact date or an unknown month with a deadline requires human inspection", () => {
@@ -233,7 +233,7 @@ test("the comparison starts at the specified baseline, and empty or unverified i
   assert.deepEqual(JSON.parse(current.stdout), report());
   const empty = report({ lastUpdated: today, opportunities: [] }, 3);
   assert.ok(empty.issues.some(i => i.code === "empty"));
-  assert.equal(empty.changes.filter(c => c.action === "remove").length, 30);
+  assert.equal(empty.changes.filter(c => c.action === "remove").length, 32);
   const draft = structuredClone(base);
   const row = find(draft, hkpc);
   row.url = null;
@@ -262,11 +262,11 @@ test("each dated reference checks an eligibility or procedure phrase, including 
   }
   const result = report(draft, 3);
   const edits = result.issues.filter(i => i.code === "eligibility");
-  assert.equal(edits.length, 30);
-  assert.equal(result.evidence.conflicts, 30);
+  assert.equal(edits.length, 32);
+  assert.equal(result.evidence.conflicts, 32);
   assert.equal(result.evidence.matched, 0);
   assert.ok(edits.some(i => i.name === hult && /2 月 28 日滿 18 歲/.test(i.message)));
-  assert.equal(edits.filter(i => i.name.includes(" · ")).length, 9);
+  assert.equal(edits.filter(i => i.name.includes(" · ")).length, 10);
 });
 
 test("a reference without any eligibility excerpts explicitly marks the gap", () => {

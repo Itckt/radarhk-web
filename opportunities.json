@@ -85,6 +85,33 @@
       "verifiedOn": "2026-12-28"
     },
     {
+      "id": "hkjc-compassionate-leader-2026-27",
+      "title": "香港賽馬會善學善行獎學金 2026/27（Compassionate Leader Scholarship）",
+      "category": "獎學金",
+      "organizer": "香港賽馬會慈善信託基金（HKJC）",
+      "deadline": null,
+      "deadlineType": "campus",
+      "deadlineNote": "目前只列浸大學生申請期限。其他院校請查閱所屬院校公告。",
+      "campusExamples": [
+        {
+          "label": "浸大（HKBU）",
+          "deadline": "2027-01-18",
+          "deadlineTime": "23:59",
+          "detail": "須為教資會資助全日制本地一年級生，2026 年 DSE 或其他入學資格（如 IB）成績優良，2026/27 第一學期結束時 cGPA 3.5 或以上。須有領導及社會服務證明，能熟練使用英文及粵語或普通話。經浸大公告內馬會平台申請，需推薦人及院校推薦，個人陳述禁用生成式 AI。須能出席面試，並留意其他資助及獎學金限制。",
+          "url": "https://sa.hkbu.edu.hk/en/sfa/news-announcement/The-Hong-Kong-Jockey-Club-Compassionate-Leader-Scholarship-2026-27.html",
+          "verifiedOn": "2026-12-28"
+        }
+      ],
+      "summary": "有帶隊同服務社區經驗？每屆最多 27 人獲獎，除咗全額學費，仲有生活津貼同海外學習資助。浸大申請人記得預早邀請推薦人。",
+      "eligibility": "八間教資會資助大學或香港演藝學院嘅本地一年級生，正修讀首個學士學位。各校甄選要求及期限以校方公告為準。",
+      "benefit": "全額學費、學習及生活津貼、海外學習資助，以及領袖培訓機會。續領須符合每年要求。",
+      "tags": ["社會服務", "領袖培訓", "獎學金"],
+      "years": ["Year 1"],
+      "url": "https://www.jcscholarships.hk/en-US/Scholarship-Schemes/Compassionate-Leader-Scholarship/",
+      "verifiedOn": "2026-12-28",
+      "sourceNote": "馬會官網列出參與院校。浸大學生請用上方校方公告嘅申請連結，校方會提名最多 8 人參加最終甄選。"
+    },
+    {
       "id": "hsbc-global-scholarship-2027",
       "title": "滙豐環球獎學金 2027/28（HSBC Global Scholarship）",
       "category": "獎學金",
