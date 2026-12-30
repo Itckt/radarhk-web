@@ -46,8 +46,8 @@ async function newPage(t, options = {}, sharedContext = null) {
   return page;
 }
 
-async function home(page) {
-  await page.clock.setFixedTime(new Date("2026-12-27T17:00:00Z"));
+async function home(page, day = feed.lastUpdated) {
+  await page.clock.setFixedTime(new Date(day + "T01:00:00+08:00"));
   await page.goto(origin + "/");
   await page.locator(".card").first().waitFor();
 }
@@ -116,7 +116,7 @@ test("category buttons and preference controls expose their selected state", asy
 
 test("campus notices remain separate in search, sorting, details and calendar", async t => {
   const page = await newPage(t);
-  await home(page);
+  await home(page, "2026-12-28");
   const campus = feed.opportunities.filter(row => row.campusExamples);
   const expired = row => row.deadline && row.deadline < "2026-12-28";
   const notices = campus.filter(row => !expired(row)).map(row => row.id).sort();
@@ -387,7 +387,7 @@ test("campus search keeps each GPA with its own school and keyboard choice", asy
 
 test("touch and enlarged text keep date cautions and source links readable", async t => {
   const page = await newPage(t, { viewport: { width: 320, height: 650 }, hasTouch: true });
-  await home(page);
+  await home(page, "2026-12-28");
   await page.addStyleTag({ content: "html { font-size: 150% }" });
   await page.locator("#card-inno-tech-scholarship-2027").tap();
   const notice = page.locator("#modalDeadline li:visible");
@@ -567,7 +567,7 @@ test("a failed data request keeps a dated copy, one saved item and a caution in 
   await page.route("**/opportunities.json", route => route.abort(), { times: 1 });
   await page.reload();
   await page.locator("#retryFeed").waitFor();
-  assert.match(await page.locator("#feedStatus").innerText(), /2026-12-28.*清單副本.*可能已過時/);
+  assert.match(await page.locator("#feedStatus").innerText(), /2026-12-30.*清單副本.*可能已過時/);
   assert.equal(await page.locator(".card").count(), feed.opportunities.length);
   await page.locator('[data-view="saved"]').tap();
   assert.equal(await page.locator(".card").count(), 1);
@@ -593,7 +593,7 @@ test("a failed data request keeps a dated copy, one saved item and a caution in 
 
 test("a slow mobile refresh preserves the search and replaces the open deadline, source and export", async t => {
   const page = await newPage(t, mobile);
-  await page.clock.install({ time: new Date("2026-12-28T00:00:00Z") });
+  await page.clock.install({ time: new Date(feed.lastUpdated + "T00:00:00Z") });
   await page.goto(origin + "/");
   const row = feed.opportunities.find(item => item.id === "hkrrls-ip-creation-2027");
   const open = page.locator("#card-" + row.id);
@@ -851,7 +851,7 @@ test("a failed stylesheet does not expose unavailable reminders, retry or hidden
 
 test("the previous list survives a timed-out request while the saved view stays usable", async t => {
   const page = await newPage(t, mobile);
-  await page.clock.install({ time: new Date("2026-12-28T00:00:00Z") });
+  await page.clock.install({ time: new Date(feed.lastUpdated + "T00:00:00Z") });
   await page.goto(origin + "/");
   const id = feed.opportunities[0].id;
   await page.locator("#save-" + id).tap();
@@ -1037,7 +1037,7 @@ test("planner downloads the whole list, previews a restore on another device and
   await page.locator("#openBackupBtn").tap();
   await focused(page, "closeBackup");
   const file = await downloadFrom(page, "downloadPlans");
-  assert.equal(file.name, "radarhk-applications-2026-12-28.json");
+  assert.equal(file.name, "radarhk-applications-2026-12-30.json");
   assert.deepEqual(JSON.parse(file.buffer), await readPlans(page));
   assert.equal(JSON.parse(file.buffer).items.length, 3);
   assert.doesNotMatch(file.buffer.toString(), /https:|verifiedOn|deadline/);
@@ -1183,7 +1183,7 @@ test("planner moves focus to the progress filter when all unlisted bookmarks rea
 
 test("planner keeps a withdrawn opportunity's draft during slow refresh and restores focus", async t => {
   const page = await newPage(t, mobile);
-  await page.clock.install({ time: new Date("2026-12-28T00:00:00Z") });
+  await page.clock.install({ time: new Date(feed.lastUpdated + "T00:00:00Z") });
   await page.goto(origin + "/");
   await page.locator("#save-" + scholarship).tap();
   const hold = await holdNextFeed(page);

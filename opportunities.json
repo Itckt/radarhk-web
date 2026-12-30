@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-30",
   "opportunities": [
     {
       "id": "hkrrls-ip-creation-2027",
@@ -51,6 +51,27 @@
       "years": [],
       "url": "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB/",
       "verifiedOn": "2026-12-28"
+    },
+    {
+      "id": "hkibim-automation-arena-2027",
+      "title": "AI x BIM Automation Arena 2027｜學生組（第 1–5 類）",
+      "category": "比賽",
+      "organizer": "HKIBIM × KIBIM",
+      "deadline": "2027-02-12",
+      "deadlineTime": "23:59",
+      "deadlineNote": "報名同交作品同一時間截止。經主辦方網頁嘅 Application Form 到 EventX 報名，收電郵取得申請編號及交件指引。作品須用英文同母語準備，示範完整自動化流程嘅影片最長 8 分鐘。",
+      "summary": "學生組申請費 HK$1,800。用 AI、電腦視覺或 BIM 工具改善建築流程，例如自動檢查模型。可以組隊參加。",
+      "eligibility": "報名時須於認可大專或高等院校修讀建築、工程、建造、屋宇裝備、測量、電腦科學、數據科學或相關課程。全球學生均可參加，組隊須全員符合資格並推選代表。方案須與建築、工程及建造業相關或可用於該行業。",
+      "benefit": "得獎者有機會展示方案及獲媒體報道。",
+      "tags": ["AI", "BIM", "建築", "自動化"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.hkibim.org/index.php?mid=86",
+      "verifiedOn": "2026-12-30",
+      "sourceNote": "學生組申請費 HK$1,800，一般不設退款。詳見英文指南第 4、10、11 頁。",
+      "extraSource": {
+        "label": "HKIBIM 英文參賽指南（PDF）",
+        "url": "https://www.hkibim.org/media/AI_x_BIM_Arena_2027_Application%20Kit%20and%20Submission%20Guideline.pdf"
+      }
     },
     {
       "id": "hk-ai-challenge-2027",

@@ -27,6 +27,17 @@
       "terms": ["畢業前一年", "2028 年 7 月"]
     },
     {
+      "id": "hkibim-automation-arena-2027",
+      "url": "https://www.hkibim.org/index.php?mid=86",
+      "secondaryUrl": "https://www.hkibim.org/media/AI_x_BIM_Arena_2027_Application%20Kit%20and%20Submission%20Guideline.pdf",
+      "verifiedOn": "2026-12-30",
+      "kind": "organizer",
+      "deadline": "2027-02-12T23:59+08:00",
+      "terms": ["認可大專或高等院校", "電腦科學、數據科學", "全員符合資格並推選代表"],
+      "noteTerms": ["報名同交作品同一時間截止", "最長 8 分鐘"],
+      "sourceTerms": ["HK$1,800"]
+    },
+    {
       "id": "hk-ai-challenge-2027",
       "url": "https://www.hac-2027.com/",
       "verifiedOn": "2026-12-28",
