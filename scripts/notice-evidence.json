@@ -27,6 +27,17 @@
       "terms": ["畢業前一年", "2028 年 7 月"]
     },
     {
+      "id": "swpa-single-image-2027",
+      "url": "https://www.worldphoto.org/sony-world-photography-awards/single-image",
+      "secondaryUrl": "https://www.worldphoto.org/sony-world-photography-awards",
+      "verifiedOn": "2027-01-01",
+      "kind": "organizer",
+      "deadline": "2027-01-05T16:00Z",
+      "terms": ["向公眾開放", "唯一作者及擁有人", "2026 年拍攝", "未滿 16 歲"],
+      "noteTerms": ["1 月 5 日 16:00 GMT", "1 月 6 日凌晨零時"],
+      "sourceTerms": ["1–5 MB", "sRGB JPEG", "EXIF"]
+    },
+    {
       "id": "hkibim-automation-arena-2027",
       "url": "https://www.hkibim.org/index.php?mid=86",
       "secondaryUrl": "https://www.hkibim.org/media/AI_x_BIM_Arena_2027_Application%20Kit%20and%20Submission%20Guideline.pdf",

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2027-01-01",
   "opportunities": [
     {
       "id": "hkrrls-ip-creation-2027",
@@ -51,6 +51,27 @@
       "years": [],
       "url": "https://jobs.standardchartered.com/job/Markets-Intern-Hong-Kong-2027/61046-en_GB/",
       "verifiedOn": "2026-12-28"
+    },
+    {
+      "id": "swpa-single-image-2027",
+      "title": "Sony World Photography Awards 2027｜世界攝影大獎單張組（Single Image）",
+      "category": "比賽",
+      "organizer": "World Photography Organisation（WPO）",
+      "deadline": "2027-01-06",
+      "deadlineTime": "00:00",
+      "deadlineNote": "官方截止時間為 2027 年 1 月 5 日 16:00 GMT，即香港 1 月 6 日凌晨零時。請喺 1 月 5 日晚交妥，日曆會標示 1 月 6 日，記得自行設提前提醒。",
+      "summary": "香港時間 1 月 5 日晚記得交相！揀 2026 年自己影嘅相，10 個類別任揀，每人最多免費交 3 張，單張組總冠軍可獲 US$5,000 同 Sony 攝影器材。",
+      "eligibility": "向公眾開放，包括香港大專生，不限學科。參賽者須為相片嘅唯一作者及擁有人，作品須於 2026 年拍攝。未滿 16 歲須獲家長或法定監護人同意。相中人物須同意入鏡。",
+      "benefit": "單張組總冠軍獲 US$5,000 及 Sony 攝影器材，各類別冠軍亦有 Sony 攝影器材。",
+      "tags": ["攝影", "創作", "Open Competition", "SWPA"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.worldphoto.org/sony-world-photography-awards/single-image",
+      "verifiedOn": "2027-01-01",
+      "sourceNote": "單張組舊稱 Open Competition。喺大賽首頁揀 Single Image 嘅 ENTER NOW，登入或註冊後上載 1–5 MB 嘅 sRGB JPEG，須保留 EXIF。作品須源自真實拍攝，如有後製須交代修改程度。",
+      "extraSource": {
+        "label": "大賽首頁及 Single Image 報名入口",
+        "url": "https://www.worldphoto.org/sony-world-photography-awards"
+      }
     },
     {
       "id": "hkibim-automation-arena-2027",

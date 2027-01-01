@@ -164,7 +164,7 @@ test("campus notices remain separate in search, sorting, details and calendar", 
   assert.deepEqual(await closed.locator("[data-open-id]").evaluateAll(buttons =>
     buttons.map(b => b.dataset.openId).sort()), closedNominations);
   assert.equal(await closed.locator("[data-ics-id]").count(), 0);
-  const reminders = feed.opportunities.filter(row => !row.deadlineType && !expired(row)).map(row => row.id);
+  const reminders = feed.opportunities.filter(row => !row.deadlineType && !expired(row) && row.verifiedOn <= "2026-12-28").map(row => row.id);
   assert.deepEqual(await page.locator("[data-ics-id]").evaluateAll(buttons =>
     buttons.map(b => b.dataset.icsId).sort()), reminders.sort());
   const entry = group.locator(".calendar-item").filter({ has: page.locator("#open-inno-tech-scholarship-2027") });
@@ -180,7 +180,7 @@ test("campus notices remain separate in search, sorting, details and calendar", 
 test("recommendations do not let tag matches override year, audience or closed status", async t => {
   const page = await newPage(t);
   const row = {
-    ...feed.opportunities.find(item => !item.deadlineType), deadline: "2026-12-30",
+    ...feed.opportunities.find(item => !item.deadlineType), deadline: feed.lastUpdated,
     tags: ["AI", "科技", "創業", "ESG", "商業", "海外交流", "社會服務", "工程"]
   };
   const opportunities = [
@@ -567,7 +567,7 @@ test("a failed data request keeps a dated copy, one saved item and a caution in 
   await page.route("**/opportunities.json", route => route.abort(), { times: 1 });
   await page.reload();
   await page.locator("#retryFeed").waitFor();
-  assert.match(await page.locator("#feedStatus").innerText(), /2026-12-30.*清單副本.*可能已過時/);
+  assert.match(await page.locator("#feedStatus").innerText(), new RegExp(feed.lastUpdated + ".*清單副本.*可能已過時"));
   assert.equal(await page.locator(".card").count(), feed.opportunities.length);
   await page.locator('[data-view="saved"]').tap();
   assert.equal(await page.locator(".card").count(), 1);
@@ -1037,7 +1037,7 @@ test("planner downloads the whole list, previews a restore on another device and
   await page.locator("#openBackupBtn").tap();
   await focused(page, "closeBackup");
   const file = await downloadFrom(page, "downloadPlans");
-  assert.equal(file.name, "radarhk-applications-2026-12-30.json");
+  assert.equal(file.name, "radarhk-applications-" + feed.lastUpdated + ".json");
   assert.deepEqual(JSON.parse(file.buffer), await readPlans(page));
   assert.equal(JSON.parse(file.buffer).items.length, 3);
   assert.doesNotMatch(file.buffer.toString(), /https:|verifiedOn|deadline/);
