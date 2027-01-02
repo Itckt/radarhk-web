@@ -301,6 +301,32 @@
       "kind": "campus",
       "deadline": "2027-01-10",
       "terms": ["電郵提交"]
+    },
+    {
+      "id": "hkstp-ideation-27-24",
+      "url": "https://www.hkstp.org/en/programmes/ideation",
+      "secondaryUrl": "https://www.hkstp.org/-/media/corpsite/assets/programmes/ideation/20261208/ideation_application_faqs_v3.pdf?rev=6b2080b88c9b4bb994753afd4072d799&hash=A6FA9F5A7A910BDD19A042439B64F855",
+      "verifiedOn": "2027-01-02",
+      "kind": "organizer",
+      "deadline": "2027-01-14T12:00+08:00",
+      "opensOn": "2026-12-31",
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "terms": ["年滿 18 歲", "香港身份證", "在讀學生", "兼職參與"],
+      "noteTerms": ["Cohort 27-24", "中午 12 時", "10–20 頁", "2.5–3.5 分鐘"],
+      "sourceTerms": ["PIC", "住址證明"]
+    },
+    {
+      "id": "swire-summer-internship-2027",
+      "url": "https://careers.swire.com/en/careers/swire-summer-internship-programme",
+      "secondaryUrl": "https://mycareers.swire.com/job/HKSAR-Summer-Internship-Programme-2027/1372107166/",
+      "verifiedOn": "2027-01-02",
+      "kind": "organizer",
+      "deadline": "2027-01-31T23:59+08:00",
+      "opensOn": "2026-12-28",
+      "years": [],
+      "terms": ["倒數第二年", "不接受一年級生", "2027 年 9 至 12 月畢業", "只限 2028 年畢業生"],
+      "noteTerms": ["2027 年 1 月 31 日香港時間 23:59", "7 月 2 日至 8 月 20 日"],
+      "sourceTerms": ["只限 2028 年畢業生", "HK$10,000", "careers.swire.com/en/faq"]
     }
   ]
 }

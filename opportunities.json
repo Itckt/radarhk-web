@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01",
+  "lastUpdated": "2027-01-02",
   "opportunities": [
     {
       "id": "hkrrls-ip-creation-2027",
@@ -503,6 +503,50 @@
       "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
       "url": "https://www.hketosin.gov.hk/internship.php",
       "verifiedOn": "2026-12-28"
+    },
+    {
+      "id": "hkstp-ideation-27-24",
+      "title": "HKSTP Ideation 創業培育前階段計劃（Cohort 27-24）",
+      "category": "創業",
+      "organizer": "香港科技園公司（HKSTP）",
+      "deadline": "2027-01-14",
+      "deadlineTime": "12:00",
+      "opensOn": "2026-12-31",
+      "deadlineNote": "Cohort 27-24（2027 年 5 月開展）由 2026 年 12 月 31 日上午 9 時至 2027 年 1 月 14 日香港時間中午 12 時截止。須經網上平台提交 10–20 頁 Pitch Deck（PPT/PDF）及 2.5–3.5 分鐘 Pitch Video（上限 20 MB，由 PIC 親自露面原聲講解，原則上禁用 AI 虛擬人或合成語音）。如遇技術問題須最少提早 2 個工作天聯絡主辦方；逾期或電郵申請不獲受理。",
+      "summary": "為期一年嘅早期創科創業支援計劃：最高 HK$100,000 不佔股權種子基金，連同創辦人培訓、導師指導同共享工作空間使用權（視乎供應）。在讀大學生毋須退學，可兼職參與。",
+      "eligibility": "須具研發及商業規劃支持嘅創新意念。個人申請人須年滿 18 歲並持有香港身份證；團隊申請人可先無公司報名，入選評審後須於最少 2 星期內成立香港有限公司（按 Application FAQs，個人及團隊負責人 PIC 須於截止前持香港身份證）；公司申請人須於申請開始日已成立香港有限公司不足 2 年。官網 FAQ 列明，年滿 18 歲在讀學生或全職人士均可兼職參與，毋須退學或辭職。",
+      "benefit": "最高 HK$100,000 不佔股權種子基金（按三個里程碑評核分三期發放；須於限期內完成指定培訓功課，否則未必獲發全額）、共享工作空間使用權（視乎供應）、導師及社群支援，以及推薦申請 HKSTP 培育計劃。",
+      "tags": ["創業", "科技", "創科"],
+      "years": ["Year 1", "Year 2", "Year 3", "Year 4+"],
+      "url": "https://www.hkstp.org/en/programmes/ideation",
+      "verifiedOn": "2027-01-02",
+      "sourceNote": "申請前須細閱官網 FAQ 及 Application FAQs（2026-12-08 版）：PIC 須為個人申請人本人或團隊／公司股東，註冊後原則上不可更改 PIC 或電郵。個人申請須附 3 個月內住址證明；團隊／公司申請通過評審後須提交公司註冊文件。",
+      "extraSource": {
+        "label": "HKSTP Ideation Application FAQs（v3 PDF）",
+        "url": "https://www.hkstp.org/-/media/corpsite/assets/programmes/ideation/20261208/ideation_application_faqs_v3.pdf?rev=6b2080b88c9b4bb994753afd4072d799&hash=A6FA9F5A7A910BDD19A042439B64F855"
+      }
+    },
+    {
+      "id": "swire-summer-internship-2027",
+      "title": "Swire Summer Internship Programme 2027（太古暑期實習計劃）",
+      "category": "實習",
+      "organizer": "香港太古集團有限公司（John Swire & Sons (H.K.) Limited）",
+      "deadline": "2027-01-31",
+      "deadlineTime": "23:59",
+      "opensOn": "2026-12-28",
+      "deadlineNote": "2026 年 12 月 28 日至 2027 年 1 月 31 日香港時間 23:59 截止（職位編號 3531；非滾動式審批，所有面試以網上進行）。實習期為 2027 年 7 月 2 日至 8 月 20 日（8 星期），申請人須能全程參與，不可縮短或改期。",
+      "summary": "為期 8 星期嘅太古集團暑期實習，獲派至旗下核心營運公司獨立推動商業項目，配對 Swire Management Programme（SMP）導師及向管理層簡報。按官方 FAQ，月津 HK$10,000，表現出色者可獲 SMP 終面快速通道。",
+      "eligibility": "不限學科，歡迎全球本科生或研究生申請，一般須為倒數第二年（penultimate year）學生、預計 2028 年 7 月或之前畢業；官方 FAQ 明確不接受一年級生。須具備優秀英文讀寫及口語能力（中文為優勢）及全程出席 2027 年 7 月 2 日至 8 月 20 日。中國內地公民不論就讀地點或在港工作權均派駐中國內地項目，其餘申請人派駐香港項目。留意官方計劃頁列明 2027 年 9 至 12 月畢業嘅應屆生亦合資格，但 2027 職位頁寫明只限 2028 年畢業生，2027 年底畢業生申請前應先向太古招聘組（swireprogrammes@jsshk.com）確認。",
+      "benefit": "按官方 FAQ 設月津 HK$10,000（實際合約條款以錄取通知為準）；派駐非家鄉地區者獲簽證贊助、交通及住宿安排（香港本地生在港實習不包住宿）。表現出色者可直通 Swire Management Programme 終面，其餘實習生亦可跳至商業個案小組討論階段（不設直接 Return Offer）。",
+      "tags": ["商業", "實習", "管理"],
+      "years": [],
+      "url": "https://careers.swire.com/en/careers/swire-summer-internship-programme",
+      "verifiedOn": "2027-01-02",
+      "sourceNote": "官方計劃頁列明 2027 年 9 至 12 月畢業生亦合資格，惟 2027 職位頁（Req ID 3531）寫明只限 2028 年畢業生，2027 年底畢業生請先向 swireprogrammes@jsshk.com 確認。月津 HK$10,000、不收一年級生、非滾動式審批及住宿／簽證規則見官方 FAQ（https://careers.swire.com/en/faq）。",
+      "extraSource": {
+        "label": "太古 2027 職位頁及報名入口（Req ID 3531）",
+        "url": "https://mycareers.swire.com/job/HKSAR-Summer-Internship-Programme-2027/1372107166/"
+      }
     }
   ]
 }
